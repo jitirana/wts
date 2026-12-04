@@ -62,6 +62,10 @@ Amplifier assembly on a perfboard (2.54 mm holes, top view, with the hole map an
 
 ![WTS amplifier on a perfboard](docs/amplifier-perfboard.png)
 
+Or on a terminal strip (ponte de terminais), 7 lugs:
+
+![WTS amplifier on a terminal strip](docs/amplifier-strip.png)
+
 It needs no enable pin: when the DDS idles at 0 Hz, C1 + R1 pull the gate to 0 V. After adding it, measure the
 output power and set `POWER_DBM` (20 = 100 mW, 23 = 200 mW).
 

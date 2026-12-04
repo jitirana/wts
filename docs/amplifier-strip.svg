@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1250" width="1300" height="1250" font-family="Arial, Helvetica, sans-serif" font-size="14">
+  <title>WTS amplifier on a terminal strip (ponte de terminais)</title>
+  <rect width="1300" height="1250" fill="#ffffff"/>
+  <text x="650" y="40" text-anchor="middle" font-size="20" font-weight="bold">BS170 amplifier on a terminal strip (ponte de terminais), front view</text>
+  <text x="650" y="64" text-anchor="middle" font-size="13" fill="#55606e">7 solder lugs. Parts above the strip go in the upper hole of each lug; parts and wires below go to the lug tips.</text>
+
+  <!-- ================= lugs and strip ================= -->
+  <g fill="#c9ccd1" stroke="#8a8f96" stroke-width="1.5">
+    <rect x="127" y="420" width="26" height="240" rx="4"/>
+    <rect x="277" y="420" width="26" height="240" rx="4"/>
+    <rect x="427" y="420" width="26" height="240" rx="4"/>
+    <rect x="577" y="420" width="26" height="240" rx="4"/>
+    <rect x="727" y="420" width="26" height="240" rx="4"/>
+    <rect x="877" y="420" width="26" height="240" rx="4"/>
+    <rect x="1027" y="420" width="26" height="240" rx="4"/>
+  </g>
+  <g fill="#ffffff" stroke="#8a8f96" stroke-width="1.5">
+    <circle cx="140" cy="445" r="6"/><circle cx="290" cy="445" r="6"/><circle cx="440" cy="445" r="6"/>
+    <circle cx="590" cy="445" r="6"/><circle cx="740" cy="445" r="6"/><circle cx="890" cy="445" r="6"/>
+    <circle cx="1040" cy="445" r="6"/>
+    <circle cx="140" cy="642" r="5"/><circle cx="290" cy="642" r="5"/><circle cx="440" cy="642" r="5"/>
+    <circle cx="590" cy="642" r="5"/><circle cx="740" cy="642" r="5"/><circle cx="890" cy="642" r="5"/>
+    <circle cx="1040" cy="642" r="5"/>
+  </g>
+  <rect x="60" y="500" width="1060" height="60" rx="6" fill="#6b4226" stroke="#3f2614" stroke-width="2"/>
+  <circle cx="88" cy="530" r="9" fill="#ffffff" stroke="#3f2614" stroke-width="1.5"/>
+  <circle cx="1092" cy="530" r="9" fill="#ffffff" stroke="#3f2614" stroke-width="1.5"/>
+  <g font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">
+    <text x="140" y="526">1</text><text x="140" y="546">IN</text>
+    <text x="290" y="526">2</text><text x="290" y="546">GND</text>
+    <text x="440" y="526">3</text><text x="440" y="546">GATE</text>
+    <text x="590" y="526">4</text><text x="590" y="546">DRAIN</text>
+    <text x="740" y="526">5</text><text x="740" y="546">OUT</text>
+    <text x="890" y="526">6</text><text x="890" y="546">+5 V</text>
+    <text x="1040" y="526">7</text><text x="1040" y="546">GND</text>
+  </g>
+
+  <!-- ================= wires from above ================= -->
+  <path d="M140 150 V445" stroke="#0e7490" stroke-width="4"/>
+  <text x="140" y="118" text-anchor="middle" font-weight="bold" fill="#0e7490">IN</text>
+  <text x="140" y="136" text-anchor="middle" font-size="12" fill="#0e7490">AD9850 Sq Wave Out 1</text>
+  <path d="M290 175 V445" stroke="#222222" stroke-width="4"/>
+  <text x="290" y="143" text-anchor="middle" font-weight="bold">GND</text>
+  <text x="290" y="161" text-anchor="middle" font-size="12">AD9850 GND</text>
+  <path d="M830 150 L890 445" stroke="#d62728" stroke-width="4"/>
+  <text x="830" y="118" text-anchor="middle" font-weight="bold" fill="#d62728">+5 V</text>
+  <text x="830" y="136" text-anchor="middle" font-size="12" fill="#d62728">Nano 5V</text>
+  <path d="M1040 150 V445" stroke="#222222" stroke-width="4"/>
+  <text x="1040" y="118" text-anchor="middle" font-weight="bold">GND</text>
+  <text x="1040" y="136" text-anchor="middle" font-size="12">Nano GND</text>
+
+  <!-- ================= parts above ================= -->
+  <!-- Q1 BS170, rounded face toward the viewer: legs S G D -->
+  <path d="M425 270 L290 445 M440 270 L440 445 M455 270 L590 445" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+  <path d="M410 272 V240 A30 30 0 0 1 470 240 V272 Z" fill="#2b2b2b" stroke="#000000" stroke-width="1.5"/>
+  <text x="440" y="178" text-anchor="middle" font-weight="bold">Q1 BS170</text>
+  <text x="440" y="196" text-anchor="middle" font-size="11" fill="#333333">rounded face toward you</text>
+  <g font-size="13" font-weight="bold">
+    <text x="342" y="340">S</text><text x="448" y="370">G</text><text x="530" y="340">D</text>
+  </g>
+
+  <!-- R1 10 k: lug 2 - lug 3 -->
+  <path d="M290 445 L330 425 M400 425 L440 445" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+  <rect x="330" y="415" width="70" height="20" rx="8" fill="#d8c9a6" stroke="#6b5a2a" stroke-width="1.5"/>
+  <rect x="342" y="415" width="6" height="20" fill="#8b4513"/><rect x="354" y="415" width="6" height="20" fill="#111111"/>
+  <rect x="366" y="415" width="6" height="20" fill="#e07b00"/><rect x="384" y="415" width="6" height="20" fill="#c8a000"/>
+  <text x="365" y="484" text-anchor="middle" font-size="12" font-weight="bold">R1 10 k</text>
+
+  <!-- L1 choke: lug 4 - lug 6 -->
+  <path d="M705 272 L590 445 M775 272 L890 445" stroke="#b5651d" stroke-width="3" fill="none"/>
+  <circle cx="740" cy="250" r="42" fill="#3a3a3a" stroke="#111111" stroke-width="2"/>
+  <circle cx="740" cy="250" r="18" fill="#ffffff"/>
+  <g stroke="#b5651d" stroke-width="3">
+    <path d="M740 232 V206"/><path d="M752 236 L768 216"/><path d="M757 247 L781 240"/><path d="M756 259 L779 270"/>
+    <path d="M746 267 L756 290"/><path d="M734 267 L724 290"/><path d="M724 259 L701 270"/><path d="M723 247 L699 240"/>
+    <path d="M728 236 L712 216"/>
+  </g>
+  <text x="740" y="182" text-anchor="middle" font-weight="bold">L1 choke</text>
+  <text x="652" y="246" text-anchor="end" font-size="12">10 turns on</text>
+  <text x="652" y="262" text-anchor="end" font-size="12">an FT37-43</text>
+
+  <!-- C3 100 nF: lug 4 - lug 5 -->
+  <path d="M652 405 L590 445 M678 405 L740 445" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+  <ellipse cx="665" cy="395" rx="19" ry="15" fill="#e8a33d" stroke="#8a5a12" stroke-width="1.5"/>
+  <text x="665" y="399" text-anchor="middle" font-size="10" font-weight="bold">104</text>
+  <text x="665" y="484" text-anchor="middle" font-size="12" font-weight="bold">C3 100 nF</text>
+
+  <!-- C4 100 nF: lug 6 - lug 7 -->
+  <path d="M952 413 L890 445 M978 413 L1040 445" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+  <ellipse cx="965" cy="405" rx="18" ry="14" fill="#e8a33d" stroke="#8a5a12" stroke-width="1.5"/>
+  <text x="965" y="409" text-anchor="middle" font-size="10" font-weight="bold">104</text>
+  <text x="965" y="484" text-anchor="middle" font-size="12" font-weight="bold">C4 100 nF</text>
+
+  <!-- C5 10 uF electrolytic: + lug 6, - lug 7 -->
+  <path d="M955 360 L890 445 M975 360 L1040 445" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+  <rect x="945" y="300" width="40" height="60" rx="6" fill="#1f4e9c" stroke="#0d2b5c" stroke-width="1.5"/>
+  <rect x="971" y="300" width="14" height="60" fill="#c9d4e8"/>
+  <text x="978" y="335" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d2b5c">-</text>
+  <text x="956" y="335" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">+</text>
+  <text x="1056" y="322" font-size="12" font-weight="bold">C5 10 uF</text>
+  <text x="1056" y="338" font-size="12">stripe (-) to lug 7</text>
+
+  <!-- ================= below the strip ================= -->
+  <!-- C1 100 nF: lug 1 tip - lug 3 tip -->
+  <path d="M140 642 L200 733" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+  <path d="M232 750 H410 L440 642" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+  <ellipse cx="215" cy="745" rx="19" ry="15" fill="#e8a33d" stroke="#8a5a12" stroke-width="1.5"/>
+  <text x="215" y="749" text-anchor="middle" font-size="10" font-weight="bold">104</text>
+  <text x="215" y="782" text-anchor="middle" font-size="12" font-weight="bold">C1 100 nF</text>
+
+  <!-- GND jumper lug 2 - lug 7 (insulated wire), with a hop over C1's lead -->
+  <path d="M290 642 V740 A10 10 0 0 1 290 760 V830 H1040 V642" stroke="#222222" stroke-width="5" fill="none"/>
+  <text x="300" y="872" font-size="12" font-weight="bold">GND jumper lug 2 - lug 7 (insulated wire, as short as the strip allows)</text>
+
+  <!-- output coax: core to lug 5, braid to lug 7 -->
+  <path d="M820 950 H740 V840 A10 10 0 0 1 740 820 V642" stroke="#0e7490" stroke-width="4" fill="none"/>
+  <path d="M850 938 L1075 900 V700 L1040 646" stroke="#222222" stroke-width="3" stroke-dasharray="7 4" fill="none"/>
+  <rect x="820" y="935" width="380" height="30" rx="6" fill="#d7dce2" stroke="#55606e" stroke-width="1.5"/>
+  <path d="M820 950 H1200" stroke="#0e7490" stroke-width="2"/>
+  <text x="1010" y="990" text-anchor="middle" font-size="12" font-weight="bold">RG-58 to the low-pass filter IN (core to lug 5, braid to lug 7)</text>
+
+  <!-- ================= notes ================= -->
+  <rect x="40" y="1010" width="1220" height="225" rx="8" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.5"/>
+  <g font-size="13">
+    <text x="58" y="1036" font-weight="bold">What goes on each lug</text>
+    <text x="58" y="1058">1 IN: wire from AD9850 Sq Wave Out 1, C1.   2 GND: AD9850 GND wire, Q1 S, R1, jumper to lug 7.   3 GATE: Q1 G, R1, C1.</text>
+    <text x="58" y="1078">4 DRAIN: Q1 D, L1, C3.   5 OUT: C3, coax core.   6 +5 V: Nano 5V wire, L1, C4, C5 (+).   7 GND: Nano GND wire, C4, C5 (-), coax braid, jumper.</text>
+    <text x="58" y="1104" font-weight="bold">Tips</text>
+    <text x="58" y="1126">1. Q1 BS170 with the rounded face toward you the legs read S G D (seen from the printed flat face: D G S). A 2N7000 has the order reversed.</text>
+    <text x="58" y="1146">2. Scrape the enamel off the ends of the L1 wire before soldering. Keep all leads short; the AD9850 and filter wires under 10 cm.</text>
+    <text x="58" y="1166">3. Before power, with the multimeter: lug 6 to lug 7 no short; lug 3 to lug 2 = 10 k; lug 4 to lug 6 about 0 ohm (L1); lug 2 to lug 7 = 0 ohm.</text>
+    <text x="58" y="1186">4. If the strip is screwed to a metal case, the screw near lug 7 can also ground the case. Never let lugs 1, 3, 4, 5 or 6 touch the case.</text>
+    <text x="58" y="1206">5. First test into a 50 ohm load through the filter; Q1 may run warm, not hot. Then measure the power and set POWER_DBM (20 or 23).</text>
+  </g>
+</svg>
