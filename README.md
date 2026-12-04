@@ -58,6 +58,10 @@ Optional amplifier (BS170, about 50–200 mW), fed from **Sq Wave Out 1** instea
 
 PNG copies for viewing; the SVG files (`docs/*.svg`) are the sources.
 
+Amplifier assembly on a perfboard (2.54 mm holes, top view, with the hole map and the bridges on the copper side):
+
+![WTS amplifier on a perfboard](docs/amplifier-perfboard.png)
+
 It needs no enable pin: when the DDS idles at 0 Hz, C1 + R1 pull the gate to 0 V. After adding it, measure the
 output power and set `POWER_DBM` (20 = 100 mW, 23 = 200 mW).
 
