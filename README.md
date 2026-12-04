@@ -40,6 +40,25 @@ check the harmonics (28.19 and 42.29 MHz) with a receiver.
 
 Keep the transmit antenna away from the receive antennas of the station (the RSP2 longwire); never share one antenna.
 
+### Wiring diagrams
+
+Complete station: Nano, GPS, AD9850, 100 nF capacitor, short coax, low-pass filter, choke and 20 m dipole.
+
+![WTS wiring](docs/wiring.svg)
+
+1. Wire the Nano to the GPS and the AD9850 as in the tables above (5 V and GND shared by all three).
+2. Solder the 100 nF capacitor to **Sine Wave Out 2**; its other leg goes to the core of a short RG-58 (10–30 cm).
+3. Solder the coax shield (braid) to the AD9850 **GND** pin of the same row.
+4. BNC male on the other end of the short coax, into the filter **IN** (kit: both switches on 20).
+5. Filter **OUT** → 50 ohm coax → choke at the feed point → dipole (2 × 5.05 m, trimmed for the lowest SWR).
+
+Optional amplifier (BS170, about 50–200 mW), fed from **Sq Wave Out 1** instead of Sine Wave Out 2:
+
+![WTS amplifier](docs/amplifier.svg)
+
+It needs no enable pin: when the DDS idles at 0 Hz, C1 + R1 pull the gate to 0 V. After adding it, measure the
+output power and set `POWER_DBM` (20 = 100 mW, 23 = 200 mW).
+
 ## Configuration (top of `WTS/WTS.ino`)
 
 | Setting | Meaning |
