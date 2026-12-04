@@ -37,7 +37,7 @@
 // Oscillator calibration. Nominal 125000000.
 // After a test: REF_CLOCK_HZ_new = REF_CLOCK_HZ * (received Hz / WSPR_TX_HZ)
 // using the frequency your own receiver (WSJT-X / WSM) shows for PU2TKN.
-#define REF_CLOCK_HZ    125000000UL
+#define REF_CLOCK_HZ    124999300UL   // calibrated 2026-12-04: spot at 14.097023 MHz (-79 Hz) with 125000000
 
 // Share of the 2-minute slots used to transmit (WSPR custom: 20-33 %)
 #define TX_PERCENT      25
