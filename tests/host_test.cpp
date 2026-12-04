@@ -70,6 +70,7 @@ static void feed(const char *sentence) {
 
 int main() {
   setup();
+  gpsWarmupMs = 0;                                       // warm-up is tested at the end
 
   // no carrier at boot: the DDS idles at 0 Hz and the amplifier is off
   assert(last_word == 0 && pa_state == 0);
@@ -154,6 +155,38 @@ int main() {
   loop();                                                // must arm 12:42:01, not 12:40:01 again
   assert(scheduleArmed && scheduledUtcSeconds == 12 * 3600 + 42 * 60 + 1);
   OK("a skipped slot is never drawn twice (NMEA jitter)");
+
+  // warm-up after the first fix: no transmission for gpsWarmupMs, then normal
+  firstFixSeen = false;
+  gpsWarmupMs = 15UL * 60UL * 1000UL;
+  fake_random = 0;                                       // the draw would always say "transmit"
+  feed("$GPRMC,124155.00,A,0639.42,S,03859.48,W,0.1,0.0,041226,,,A*00");
+  feed("$GPGGA,124155.00,0639.42,S,03859.48,W,1,07,1.2,264.0,M,-10.0,M,,*00");
+  loop();                                                // first fix seen, 12:42:01 still armed
+  assert(firstFixSeen && gpsWarmingUp());
+  uint32_t fixMs = firstFixMs;
+  int txDuringWarmup = 0, txAfter = 0;
+  for (int slot = 0; slot < 10; slot++) {               // 12:42 ... 13:00
+    if (!scheduleArmed) loop();
+    fake_ms = scheduledStartMillis;
+    char rmc[100], gga[100];
+    uint32_t t = scheduledUtcSeconds;
+    sprintf(rmc, "$GPRMC,%02u%02u%02u.00,A,0639.42,S,03859.48,W,0.1,0.0,041226,,,A*00",
+            (unsigned)(t / 3600), (unsigned)(t % 3600 / 60), (unsigned)(t % 60));
+    sprintf(gga, "$GPGGA,%02u%02u%02u.00,0639.42,S,03859.48,W,1,07,1.2,264.0,M,-10.0,M,,*00",
+            (unsigned)(t / 3600), (unsigned)(t % 3600 / 60), (unsigned)(t % 60));
+    feed(rmc); feed(gga);
+    bool warm = (uint32_t)(fake_ms - fixMs) < gpsWarmupMs;
+    loop();
+    if (txActive) {
+      (warm ? txDuringWarmup : txAfter)++;
+      while (txActive) { fake_ms += 1; loop(); }
+      feed(rmc); feed(gga);                              // fresh fix after TX
+    }
+    loop();
+  }
+  assert(txDuringWarmup == 0 && txAfter > 0);
+  OK("no transmission in the first 15 min after the first fix");
 
   printf("all tests passed\n");
   return 0;

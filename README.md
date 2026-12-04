@@ -51,6 +51,7 @@ Keep the transmit antenna away from the receive antennas of the station (the RSP
 | `TX_PERCENT` | share of slots used (WSPR custom 20–33 %) |
 | `NMEA_LATENCY_MS` | delay of the NMEA time behind the real second |
 | `PA_ENABLE_PIN` | amplifier enable pin, or -1 |
+| `GPS_WARMUP_MS` | no transmission this long after the first fix (default 15 min): a cold NEO-6M reports UTC with an old leap-second count, about 3 s off, until it receives the UTC parameters |
 
 ### Calibration
 

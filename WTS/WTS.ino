@@ -1,6 +1,6 @@
 // =====================================================
 // WTS - WSPR Transmitter System
-// v0.4.1
+// v0.4.2
 // Arduino Nano + AD9850 (HC-SR08) + GPS NEO-6M (sem PPS)
 //
 // Changes from v0.3.2:
@@ -14,6 +14,10 @@
 // - POWER_DBM is checked at compile time (WSPR accepts 0, 3, 7, 10, 13...)
 // v0.4.1: one draw per slot (NMEA jitter re-armed a skipped slot and drew it
 //         again, so far more than TX_PERCENT of the slots were transmitted)
+// v0.4.2: no transmission in the first GPS_WARMUP_MS after the first fix: a
+//         cold NEO-6M reports UTC with its firmware's old leap-second count
+//         (about 3 s off) until it has received the UTC parameters (up to
+//         12.5 min); the first spot after power-on showed DT -2.8 s
 // =====================================================
 
 #include <Arduino.h>
@@ -50,6 +54,10 @@
 
 // Start of the transmission after the even UTC minute (WSPR standard: 1 s)
 #define TX_START_OFFSET_MS 1000UL
+
+// No transmission until this long after the first GPS fix since power-on
+// (the GPS needs up to 12.5 min to learn the current leap seconds). 0 = off.
+#define GPS_WARMUP_MS   (15UL * 60UL * 1000UL)
 
 // Amplifier enable (HIGH only while transmitting). -1 = not used.
 #define PA_ENABLE_PIN   12
@@ -112,6 +120,10 @@ uint8_t satellites = 0;
 // =====================================================
 
 bool scheduleArmed = false;
+
+uint32_t gpsWarmupMs = GPS_WARMUP_MS;   // a variable so the host test can change it
+bool firstFixSeen = false;
+uint32_t firstFixMs = 0;
 uint32_t scheduledStartMillis = 0;
 uint32_t scheduledUtcSeconds = 0;
 // last slot already decided (transmitted or skipped), so it is never drawn twice
@@ -294,6 +306,12 @@ void readGPS() {
   }
 }
 
+// true while the GPS has not been in fix for gpsWarmupMs since power-on
+bool gpsWarmingUp() {
+  if (!firstFixSeen) return true;
+  return (uint32_t)(millis() - firstFixMs) < gpsWarmupMs;
+}
+
 bool gpsSynchronized() {
   uint32_t now = millis();
   bool rmcFresh = rmcValid && ((uint32_t)(now - lastRmcMs) <= GPS_MAX_AGE_MS);
@@ -453,7 +471,7 @@ void setup() {
   gpsSerial.begin(GPS_BAUD);
 
   Serial.println();
-  Serial.println(F("WTS - WSPR Transmitter System v0.4.1"));
+  Serial.println(F("WTS - WSPR Transmitter System v0.4.2"));
   Serial.println(F("Arduino Nano + AD9850 + NEO-6M"));
   Serial.print(F("Indicativo: "));  Serial.print(F(CALLSIGN));
   Serial.print(F(" | Locator: "));  Serial.print(F(LOCATOR));
@@ -478,6 +496,16 @@ void loop() {
   readGPS();
   printGPSStatus();
 
+  if (!firstFixSeen && gpsSynchronized()) {
+    firstFixSeen = true;
+    firstFixMs = millis();
+    if (gpsWarmupMs) {
+      Serial.print(F("Primeiro fix. Transmissoes liberadas em "));
+      Serial.print(gpsWarmupMs / 60000UL);
+      Serial.println(F(" min (GPS aprendendo os segundos intercalares)."));
+    }
+  }
+
   if (!scheduleArmed) armNextSlot();
 
   if (scheduleArmed && (int32_t)(millis() - scheduledStartMillis) >= 0) {
@@ -487,6 +515,16 @@ void loop() {
       return;
     }
     lastDecidedUtcSeconds = scheduledUtcSeconds;   // one draw per slot
+    if (gpsWarmingUp()) {
+      scheduleArmed = false;
+      uint32_t left = gpsWarmupMs - (uint32_t)(millis() - firstFixMs);
+      Serial.print(F("Ciclo "));
+      printUtcTime(scheduledUtcSeconds);
+      Serial.print(F(" UTC pulado: GPS aquecendo, faltam "));
+      Serial.print((left + 59999UL) / 60000UL);
+      Serial.println(F(" min."));
+      return;
+    }
     if ((uint8_t)random(100) < TX_PERCENT) {
       startTransmission();
     } else {
