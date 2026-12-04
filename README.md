@@ -1,0 +1,79 @@
+# WTS – WSPR Transmitter System
+
+A small WSPR beacon for station PU2TKN (HI03): an **Arduino Nano** drives an **AD9850** DDS module and takes UTC time
+from a **NEO-6M** GPS (no PPS pin). It transmits the standard WSPR message (callsign, 4-character locator, power) at the
+start of even UTC minutes, in a random share of the 2-minute slots.
+
+Companion projects: [WSM](https://github.com/jitirana/wsm) receives WSPR (useful to see this beacon's own spots and
+calibrate it); SSM monitors VLF/SID.
+
+## Hardware
+
+| Nano pin | Connects to |
+|---|---|
+| D8  | AD9850 W_CLK |
+| D9  | AD9850 FQ_UD |
+| D10 | AD9850 DATA (D7) |
+| D11 | AD9850 RESET |
+| D4  | GPS TX |
+| D12 | amplifier enable (optional, HIGH only while transmitting) |
+| 5V, GND | AD9850 VCC/GND, GPS VCC/GND |
+
+AD9850 (HC-SR08 module) outputs:
+
+| Pin | Signal | Use |
+|---|---|---|
+| **Sine Wave Out 2** | sine after the module's 70 MHz filter | antenna (no amplifier), through a 100 nF series capacitor and the band low-pass filter |
+| Sine Wave Out 1 | sine before that filter | not used |
+| **Sq Wave Out 1** | square wave (comparator; blue trimmer sets the duty cycle) | drives a BS170 amplifier |
+
+Signal chain:
+
+```
+AD9850 (Sine Out 2 or Sq Out 1) -> [amplifier] -> band LOW-PASS FILTER -> BNC/SO-239 -> 50 ohm coax -> antenna
+```
+
+The low-pass filter is required before any real antenna: the DDS (and even more a square-wave amplifier) puts out
+harmonics outside the band. A 20 m, 5-pole Butterworth (50 ohm, corner about 16 MHz): C 120 pF – L 0.8 uH – C 390 pF –
+L 0.8 uH – C 120 pF (NP0/C0G capacitors; L = about 16 turns on a T37-6 or 14 on a T37-2 toroid). Calculated values:
+check the harmonics (28.19 and 42.29 MHz) with a receiver.
+
+Keep the transmit antenna away from the receive antennas of the station (the RSP2 longwire); never share one antenna.
+
+## Configuration (top of `WTS/WTS.ino`)
+
+| Setting | Meaning |
+|---|---|
+| `CALLSIGN`, `LOCATOR` | station |
+| `POWER_DBM` | real output power; WSPR accepts 0, 3, 7, 10, 13 ... (checked at compile time) |
+| `WSPR_TX_HZ` | centre of the 200 Hz WSPR window: 80 m 3570100, 40 m 7040100, 30 m 10140200, 20 m 14097100 |
+| `REF_CLOCK_HZ` | calibration of the AD9850 125 MHz oscillator |
+| `TX_PERCENT` | share of slots used (WSPR custom 20–33 %) |
+| `NMEA_LATENCY_MS` | delay of the NMEA time behind the real second |
+| `PA_ENABLE_PIN` | amplifier enable pin, or -1 |
+
+### Calibration
+
+1. Let the board warm up about 15 minutes, then let it transmit next to a WSPR receiver (WSJT-X in WSPR mode, dial
+   14.095600 MHz USB, or WSM).
+2. Frequency: read the frequency of the PU2TKN spot and set
+   `REF_CLOCK_HZ = REF_CLOCK_HZ × received_Hz / WSPR_TX_HZ`.
+   Example: 125000000 × 14097250 / 14097100 ≈ 125001330.
+3. Time: read the **DT** column. DT > 0 (late) → increase `NMEA_LATENCY_MS`; DT < 0 → decrease it. Aim for |DT| < 0.5 s.
+
+## Building
+
+Arduino IDE (Windows): open `WTS/WTS.ino`, board **Arduino Nano**, library **JTEncode** (Etherkit), then Upload.
+Serial monitor at 115200 baud shows the GPS state, the next slot and each transmission.
+
+Host test (Linux, no Arduino needed):
+
+```bash
+sh tests/run.sh
+```
+
+It must end with `all tests passed`.
+
+## Licence and legal
+
+Transmitting needs an amateur radio licence that allows the band and power in use.

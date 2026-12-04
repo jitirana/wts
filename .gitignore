@@ -1,0 +1,7 @@
+# Arduino IDE build output
+build/
+*.hex
+*.elf
+
+# host test binary
+tests/wts_host_test
