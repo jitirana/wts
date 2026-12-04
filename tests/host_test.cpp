@@ -140,6 +140,21 @@ int main() {
   assert(last_word == 0 && pa_state == 0);
   OK("transmission: 162 symbols in 110.6 s, amplifier off and 0 Hz after");
 
+  // NMEA jitter right after a skipped slot must not re-arm (and redraw) that slot
+  feed("$GPRMC,123955.00,A,0639.42,S,03859.48,W,0.1,0.0,041226,,,A*00");
+  feed("$GPGGA,123955.00,0639.42,S,03859.48,W,1,07,1.2,264.0,M,-10.0,M,,*00");
+  loop();
+  assert(scheduleArmed && scheduledUtcSeconds == 12 * 3600 + 40 * 60 + 1);
+  fake_ms = scheduledStartMillis;
+  fake_random = 99;
+  feed("$GPRMC,123959.00,A,0639.42,S,03859.48,W,0.1,0.0,041226,,,A*00");   // sentence 2 s "old"
+  feed("$GPGGA,123959.00,0639.42,S,03859.48,W,1,07,1.2,264.0,M,-10.0,M,,*00");
+  loop();                                                // skips 12:40:01
+  assert(!txActive && !scheduleArmed);
+  loop();                                                // must arm 12:42:01, not 12:40:01 again
+  assert(scheduleArmed && scheduledUtcSeconds == 12 * 3600 + 42 * 60 + 1);
+  OK("a skipped slot is never drawn twice (NMEA jitter)");
+
   printf("all tests passed\n");
   return 0;
 }
