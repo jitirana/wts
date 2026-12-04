@@ -44,7 +44,7 @@ Keep the transmit antenna away from the receive antennas of the station (the RSP
 
 Complete station: Nano, GPS, AD9850, 100 nF capacitor, short coax, low-pass filter, choke and 20 m dipole.
 
-![WTS wiring](docs/wiring.svg)
+![WTS wiring](docs/wiring.png)
 
 1. Wire the Nano to the GPS and the AD9850 as in the tables above (5 V and GND shared by all three).
 2. Solder the 100 nF capacitor to **Sine Wave Out 2**; its other leg goes to the core of a short RG-58 (10–30 cm).
@@ -54,7 +54,9 @@ Complete station: Nano, GPS, AD9850, 100 nF capacitor, short coax, low-pass filt
 
 Optional amplifier (BS170, about 50–200 mW), fed from **Sq Wave Out 1** instead of Sine Wave Out 2:
 
-![WTS amplifier](docs/amplifier.svg)
+![WTS amplifier](docs/amplifier.png)
+
+PNG copies for viewing; the SVG files (`docs/*.svg`) are the sources.
 
 It needs no enable pin: when the DDS idles at 0 Hz, C1 + R1 pull the gate to 0 V. After adding it, measure the
 output power and set `POWER_DBM` (20 = 100 mW, 23 = 200 mW).
