@@ -1,6 +1,6 @@
 // =====================================================
 // WTS - WSPR Transmitter System
-// v0.4.0
+// v0.4.1
 // Arduino Nano + AD9850 (HC-SR08) + GPS NEO-6M (sem PPS)
 //
 // Changes from v0.3.2:
@@ -12,6 +12,8 @@
 // - PA_ENABLE_PIN switches an amplifier on only while transmitting
 // - the four tone words are computed once at start
 // - POWER_DBM is checked at compile time (WSPR accepts 0, 3, 7, 10, 13...)
+// v0.4.1: one draw per slot (NMEA jitter re-armed a skipped slot and drew it
+//         again, so far more than TX_PERCENT of the slots were transmitted)
 // =====================================================
 
 #include <Arduino.h>
@@ -112,6 +114,8 @@ uint8_t satellites = 0;
 bool scheduleArmed = false;
 uint32_t scheduledStartMillis = 0;
 uint32_t scheduledUtcSeconds = 0;
+// last slot already decided (transmitted or skipped), so it is never drawn twice
+uint32_t lastDecidedUtcSeconds = 0xFFFFFFFFUL;
 
 uint32_t lastStatusMs = 0;
 
@@ -347,6 +351,12 @@ void armNextSlot() {
     (utcNowMs / WSPR_PERIOD_MS) * WSPR_PERIOD_MS + TX_START_OFFSET_MS;
   if (targetUtcMs <= utcNowMs) targetUtcMs += WSPR_PERIOD_MS;
   targetUtcMs %= DAY_MS;
+  // The NMEA time jitters by a few hundred ms from sentence to sentence. Right
+  // after a skipped slot the new estimate can still fall just before that slot,
+  // which would arm (and draw) the same slot again: move on to the next one.
+  if (targetUtcMs / 1000UL == lastDecidedUtcSeconds) {
+    targetUtcMs = (targetUtcMs + WSPR_PERIOD_MS) % DAY_MS;
+  }
 
   uint32_t deltaMs = (targetUtcMs >= utcNowMs)
     ? targetUtcMs - utcNowMs
@@ -443,7 +453,7 @@ void setup() {
   gpsSerial.begin(GPS_BAUD);
 
   Serial.println();
-  Serial.println(F("WTS - WSPR Transmitter System v0.4.0"));
+  Serial.println(F("WTS - WSPR Transmitter System v0.4.1"));
   Serial.println(F("Arduino Nano + AD9850 + NEO-6M"));
   Serial.print(F("Indicativo: "));  Serial.print(F(CALLSIGN));
   Serial.print(F(" | Locator: "));  Serial.print(F(LOCATOR));
@@ -474,11 +484,12 @@ void loop() {
     if (!gpsSynchronized()) {
       scheduleArmed = false;
       Serial.println(F("GPS perdeu a validade. Aguardando novo fix."));
+      return;
     }
-    else if ((uint8_t)random(100) < TX_PERCENT) {
+    lastDecidedUtcSeconds = scheduledUtcSeconds;   // one draw per slot
+    if ((uint8_t)random(100) < TX_PERCENT) {
       startTransmission();
-    }
-    else {
+    } else {
       scheduleArmed = false;   // skip this slot; the next one is armed by armNextSlot()
       Serial.print(F("Ciclo "));
       printUtcTime(scheduledUtcSeconds);
