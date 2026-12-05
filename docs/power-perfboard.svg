@@ -320,7 +320,7 @@
 <circle cx="460.0" cy="440" r="22" fill="#1f4e9c" stroke="#0d2b5c" stroke-width="1.5" opacity="0.95"/>
 <rect x="466.0" y="421" width="12" height="38" fill="#c9d4e8"/>
 <text x="447.0" y="445" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">+</text>
-<text x="420" y="445" text-anchor="end" font-size="12" font-weight="bold" fill="#ffffff" stroke="#163f1f" stroke-width="4" paint-order="stroke" stroke-linejoin="round">C2 10 uF (+ on D7)</text>
+<text x="420" y="445" text-anchor="end" font-size="12" font-weight="bold" fill="#ffffff" stroke="#163f1f" stroke-width="4" paint-order="stroke" stroke-linejoin="round">C2 1000 uF (+ on D7)</text>
 <path d="M500 480 L580 480" stroke="#b8bec4" stroke-width="3"/>
 <circle cx="540.0" cy="480" r="22" fill="#1f4e9c" stroke="#0d2b5c" stroke-width="1.5" opacity="0.95"/>
 <rect x="522.0" y="461" width="12" height="38" fill="#c9d4e8"/>
@@ -341,7 +341,7 @@
 <rect x="40" y="640" width="1260" height="210" rx="8" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.5"/>
 <text x="58" y="666" font-size="13" font-weight="bold">Hole map</text>
 <text x="58" y="688" font-size="13">7805: IN = E3, GND = F3, OUT = G3 (printed face toward row 4; tab and heatsink toward row 1).   D1 1N4007: A4 (anode) - D4 (cathode, band).</text>
-<text x="58" y="710" font-size="13">C1 104: D5 - F5.   C3 104: F6 - H6.   C2 10 uF: D7 (+) - F7 (-).   C4 100 uF: H8 (+) - F8 (-).</text>
+<text x="58" y="710" font-size="13">C1 104: D5 - F5.   C3 104: F6 - H6.   C2 1000 uF 50 V: D7 (+) - F7 (-), may lie flat over columns A-C.   C4 100 uF: H8 (+) - F8 (-).</text>
 <text x="58" y="732" font-size="13">Wires: A2 battery + (after F1 1 A and S1), A10 battery -, H1 +5 V out, K10 GND out.</text>
 <text x="58" y="754" font-size="13" font-weight="bold">Bottom bridges</text>
 <text x="58" y="776" font-size="13">Battery +: A2 - A4.   VIN: E3 - D3 - D7.   GND: F3 - F10 and row 10 from A10 to K10.   +5 V: G3 - H3 - H8 and H3 - H1.</text>
