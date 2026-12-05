@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 900" width="1240" height="900" font-family="Arial, Helvetica, sans-serif" font-size="14">
+  <title>WTS power supply: 12 V battery and 7805 linear regulator</title>
+  <rect width="1240" height="900" fill="#ffffff"/>
+  <text x="620" y="40" text-anchor="middle" font-size="20" font-weight="bold">Power supply: 12 V battery + 7805 (clean 5 V, no switching noise)</text>
+  <text x="620" y="64" text-anchor="middle" font-size="13" fill="#55606e">The battery can stay on a float charger: the 7805 blocks the charger ripple that causes the -120 Hz copy.</text>
+
+  <!-- ===== charger ===== -->
+  <rect x="40" y="110" width="190" height="80" rx="8" fill="#eef2f7" stroke="#55606e" stroke-width="1.5"/>
+  <text x="135" y="140" text-anchor="middle" font-weight="bold">Float charger</text>
+  <text x="135" y="158" text-anchor="middle" font-size="12">12 V, 1 A, float 13.5-13.8 V</text>
+  <text x="135" y="176" text-anchor="middle" font-size="12" fill="#55606e">(optional, may stay on)</text>
+  <path d="M100 190 V250" stroke="#d62728" stroke-width="3"/>
+  <path d="M170 190 V230 H150" stroke="#222" stroke-width="3" fill="none"/>
+  <path d="M150 230 V250" stroke="#222" stroke-width="3"/>
+
+  <!-- ===== battery ===== -->
+  <rect x="50" y="250" width="160" height="110" rx="6" fill="#2b2b2b" stroke="#000" stroke-width="1.5"/>
+  <rect x="80" y="240" width="22" height="12" fill="#d62728"/>
+  <rect x="140" y="240" width="22" height="12" fill="#555"/>
+  <text x="91" y="275" text-anchor="middle" font-weight="bold" fill="#ff8a8a">+</text>
+  <text x="151" y="275" text-anchor="middle" font-weight="bold" fill="#ffffff">-</text>
+  <text x="130" y="310" text-anchor="middle" font-weight="bold" fill="#ffffff">12 V 7 Ah</text>
+  <text x="130" y="330" text-anchor="middle" font-size="12" fill="#dddddd">UP1270SEG</text>
+
+  <!-- + path: battery + -> fuse -> diode -> 7805 IN -->
+  <path d="M91 240 V220 H100 M100 220 H280" stroke="#d62728" stroke-width="3" fill="none"/>
+  <!-- fuse -->
+  <rect x="280" y="208" width="60" height="24" rx="10" fill="#ffffff" stroke="#222" stroke-width="2"/>
+  <path d="M286 220 H334" stroke="#222" stroke-width="1.5"/>
+  <text x="310" y="196" text-anchor="middle" font-weight="bold">F1 1 A</text>
+  <text x="310" y="252" text-anchor="middle" font-size="12" fill="#55606e">fuse near the battery</text>
+  <path d="M340 220 H400" stroke="#d62728" stroke-width="3"/>
+  <!-- switch -->
+  <circle cx="404" cy="220" r="4" fill="#222"/><circle cx="446" cy="220" r="4" fill="#222"/>
+  <path d="M404 220 L442 200" stroke="#222" stroke-width="2.5"/>
+  <text x="425" y="190" text-anchor="middle" font-weight="bold">S1</text>
+  <text x="425" y="252" text-anchor="middle" font-size="12" fill="#55606e">on/off</text>
+  <path d="M446 220 H500" stroke="#d62728" stroke-width="3"/>
+  <!-- diode -->
+  <path d="M500 220 H512 M512 206 L536 220 L512 234 Z M536 206 V234 M536 220 H600" stroke="#222" stroke-width="2.5" fill="#ffffff"/>
+  <text x="524" y="196" text-anchor="middle" font-weight="bold">D1 1N4007</text>
+  <text x="524" y="256" text-anchor="middle" font-size="12" fill="#55606e">reverse-polarity protection</text>
+  <path d="M600 220 H760" stroke="#d62728" stroke-width="3"/>
+
+  <!-- input caps -->
+  <circle cx="630" cy="220" r="4" fill="#d62728"/><circle cx="700" cy="220" r="4" fill="#d62728"/>
+  <path d="M630 220 V300 M616 300 H644 M616 310 H644 M630 310 V420" stroke="#222" stroke-width="2.5" fill="none"/>
+  <text x="608" y="310" text-anchor="end" font-size="12" font-weight="bold">C1 100 nF</text>
+  <text x="608" y="326" text-anchor="end" font-size="11" fill="#55606e">(104)</text>
+  <path d="M700 220 V296 M686 296 H714 M686 308 Q700 300 714 308 M700 306 V420" stroke="#222" stroke-width="2.5" fill="none"/>
+  <text x="694" y="290" text-anchor="end" font-size="12">+</text>
+  <text x="722" y="346" font-size="12" font-weight="bold">C2 10 uF</text>
+  <text x="722" y="362" font-size="11" fill="#55606e">25 V or more</text>
+
+  <!-- ===== 7805 ===== -->
+  <rect x="760" y="180" width="140" height="90" rx="6" fill="#e6f0fb" stroke="#1f5fa8" stroke-width="2"/>
+  <text x="830" y="212" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f5fa8">7805</text>
+  <text x="770" y="245" font-size="12">IN</text>
+  <text x="890" y="245" text-anchor="end" font-size="12">OUT</text>
+  <text x="830" y="264" text-anchor="middle" font-size="12">GND</text>
+  <path d="M830 270 V420" stroke="#222" stroke-width="3"/>
+  <path d="M900 220 H1180" stroke="#e07b00" stroke-width="3"/>
+
+  <!-- output caps -->
+  <circle cx="940" cy="220" r="4" fill="#e07b00"/><circle cx="1010" cy="220" r="4" fill="#e07b00"/>
+  <path d="M940 220 V300 M926 300 H954 M926 310 H954 M940 310 V420" stroke="#222" stroke-width="2.5" fill="none"/>
+  <text x="918" y="326" text-anchor="end" font-size="12" font-weight="bold">C3 100 nF</text>
+  <path d="M1010 220 V296 M996 296 H1024 M996 308 Q1010 300 1024 308 M1010 306 V420" stroke="#222" stroke-width="2.5" fill="none"/>
+  <text x="1004" y="290" text-anchor="end" font-size="12">+</text>
+  <text x="1032" y="346" font-size="12" font-weight="bold">C4 100 uF</text>
+  <text x="1032" y="362" font-size="11" fill="#55606e">16 V or more</text>
+  <text x="1188" y="216" font-weight="bold" fill="#e07b00">+5 V</text>
+
+  <!-- ground rail -->
+  <path d="M151 360 V420 H1180" stroke="#222" stroke-width="3" fill="none"/>
+  <text x="1188" y="425" font-weight="bold">GND</text>
+
+  <!-- ===== loads ===== -->
+  <path d="M1120 220 V470 M1120 470 H160" stroke="#e07b00" stroke-width="3" fill="none"/>
+  <path d="M1150 420 V510 M1150 510 H160" stroke="#222" stroke-width="3" fill="none"/>
+  <circle cx="1120" cy="220" r="4" fill="#e07b00"/><circle cx="1150" cy="420" r="4" fill="#222"/>
+  <g font-size="13">
+    <rect x="160" y="540" width="200" height="70" rx="8" fill="#e6f0fb" stroke="#1f5fa8" stroke-width="1.5"/>
+    <text x="260" y="568" text-anchor="middle" font-weight="bold">Arduino Nano</text>
+    <text x="260" y="588" text-anchor="middle" font-size="12">5V pin and GND (not VIN)</text>
+    <rect x="400" y="540" width="200" height="70" rx="8" fill="#f1ecfa" stroke="#6d3fc0" stroke-width="1.5"/>
+    <text x="500" y="568" text-anchor="middle" font-weight="bold">AD9850</text>
+    <text x="500" y="588" text-anchor="middle" font-size="12">VCC and GND (+ C5 at the pins)</text>
+    <rect x="640" y="540" width="200" height="70" rx="8" fill="#eaf6ec" stroke="#2f7d4f" stroke-width="1.5"/>
+    <text x="740" y="568" text-anchor="middle" font-weight="bold">GPS NEO-6M</text>
+    <text x="740" y="588" text-anchor="middle" font-size="12">VCC and GND</text>
+    <rect x="880" y="540" width="200" height="70" rx="8" fill="#fff4e0" stroke="#b46900" stroke-width="1.5"/>
+    <text x="980" y="568" text-anchor="middle" font-weight="bold">Amplifier</text>
+    <text x="980" y="588" text-anchor="middle" font-size="12">+5 V and GND inputs</text>
+  </g>
+  <g stroke-width="3">
+    <path d="M230 470 V540" stroke="#e07b00"/><path d="M290 510 V540" stroke="#222"/>
+    <path d="M470 470 V540" stroke="#e07b00"/><path d="M530 510 V540" stroke="#222"/>
+    <path d="M710 470 V540" stroke="#e07b00"/><path d="M770 510 V540" stroke="#222"/>
+    <path d="M950 470 V540" stroke="#e07b00"/><path d="M1010 510 V540" stroke="#222"/>
+  </g>
+  <g fill="#e07b00"><circle cx="230" cy="470" r="4"/><circle cx="470" cy="470" r="4"/><circle cx="710" cy="470" r="4"/><circle cx="950" cy="470" r="4"/></g>
+  <g fill="#222"><circle cx="290" cy="510" r="4"/><circle cx="530" cy="510" r="4"/><circle cx="770" cy="510" r="4"/><circle cx="1010" cy="510" r="4"/></g>
+
+  <!-- 7805 pinout -->
+  <g transform="translate(1100 590)">
+    <rect x="0" y="0" width="100" height="24" rx="3" fill="#b8bcc2" stroke="#55606e"/>
+    <circle cx="50" cy="12" r="7" fill="#ffffff" stroke="#55606e"/>
+    <rect x="6" y="24" width="88" height="56" fill="#2b2b2b"/>
+    <text x="50" y="57" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">7805</text>
+    <path d="M20 80 V112 M50 80 V112 M80 80 V112" stroke="#9aa0a6" stroke-width="4"/>
+    <text x="20" y="128" text-anchor="middle" font-size="11" font-weight="bold">IN</text>
+    <text x="50" y="128" text-anchor="middle" font-size="11" font-weight="bold">GND</text>
+    <text x="80" y="128" text-anchor="middle" font-size="11" font-weight="bold">OUT</text>
+    <text x="50" y="146" text-anchor="middle" font-size="11" fill="#55606e">front view</text>
+  </g>
+  <text x="1085" y="640" text-anchor="end" font-size="12">7805 pins: IN - GND - OUT,</text>
+  <text x="1085" y="656" text-anchor="end" font-size="12">metal tab = GND; small heatsink</text>
+
+  <!-- ===== notes ===== -->
+  <rect x="40" y="690" width="1020" height="190" rx="8" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.5"/>
+  <g font-size="13">
+    <text x="56" y="714" font-weight="bold">Notes</text>
+    <text x="56" y="736">1. Load about 150-200 mA (Nano 20, AD9850 80, GPS 45, amplifier 40 mA while transmitting); battery alone lasts about 1.5 days.</text>
+    <text x="56" y="756">2. The 7805 drops (13.8 - 0.7 - 5) V x 0.2 A = about 1.6 W: use a small clip-on heatsink. Do not feed 12 V into the Nano VIN pin.</text>
+    <text x="56" y="776">3. C5: 100-470 uF + 100 nF right at the AD9850 VCC/GND pins (extra filtering for the DDS).</text>
+    <text x="56" y="796">4. The Nano USB can stay plugged in for uploads: the Nano diode keeps USB and the 5V pin apart.</text>
+    <text x="56" y="816">5. Never use a switching DC-DC (buck) module here: it brings back the noise that the 7805 removes.</text>
+    <text x="56" y="836">6. Phase 2 (amplifier on 12 V): take the amplifier drain supply from after D1 (12 V), not from the 7805.</text>
+    <text x="56" y="856">7. Parts: 7805 + heatsink, 1N4007, 1 A fuse + holder, switch, 2 x 100 nF (104), 10 uF 25 V, 100 uF 16 V, 100-470 uF 16 V.</text>
+  </g>
+</svg>

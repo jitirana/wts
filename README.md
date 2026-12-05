@@ -69,6 +69,14 @@ Or on a terminal strip (ponte de terminais), 7 lugs:
 It needs no enable pin: when the DDS idles at 0 Hz, C1 + R1 pull the gate to 0 V. After adding it, measure the
 output power and set `POWER_DBM` (20 = 100 mW, 23 = 200 mW).
 
+### Power supply
+
+For a station that stays on: a 12 V battery (it may stay on a float charger) and a 7805 linear regulator feeding the 5 V
+of the Nano, the AD9850, the GPS and the amplifier. A phone charger alone adds mains ripple to the carrier (a copy
+120 Hz below it). Never a switching DC-DC module.
+
+![WTS power supply](docs/power-supply.png)
+
 ## Configuration (top of `WTS/WTS.ino`)
 
 | Setting | Meaning |
