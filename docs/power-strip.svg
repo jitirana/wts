@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 960" width="1340" height="960" font-family="Arial, Helvetica, sans-serif" font-size="14">
+  <title>WTS power supply on a terminal strip</title>
+  <rect width="1340" height="960" fill="#ffffff"/>
+  <g transform="translate(120 0)">
+  <text x="550" y="40" text-anchor="middle" font-size="20" font-weight="bold">7805 power supply on a terminal strip (ponte de terminais), front view</text>
+  <text x="550" y="64" text-anchor="middle" font-size="13" fill="#55606e">4 lugs. All parts above the strip (upper holes); wires below (lug tips). Fuse F1 and switch S1 go on the battery wire.</text>
+
+  <!-- lugs -->
+  <g fill="#c9ccd1" stroke="#8a8f96" stroke-width="1.5">
+    <rect x="177" y="440" width="26" height="240" rx="4"/>
+    <rect x="377" y="440" width="26" height="240" rx="4"/>
+    <rect x="577" y="440" width="26" height="240" rx="4"/>
+    <rect x="777" y="440" width="26" height="240" rx="4"/>
+  </g>
+  <g fill="#ffffff" stroke="#8a8f96" stroke-width="1.5">
+    <circle cx="190" cy="465" r="6"/><circle cx="390" cy="465" r="6"/><circle cx="590" cy="465" r="6"/><circle cx="790" cy="465" r="6"/>
+    <circle cx="190" cy="662" r="5"/><circle cx="390" cy="662" r="5"/><circle cx="590" cy="662" r="5"/><circle cx="790" cy="662" r="5"/>
+  </g>
+  <rect x="110" y="520" width="760" height="60" rx="6" fill="#6b4226" stroke="#3f2614" stroke-width="2"/>
+  <circle cx="138" cy="550" r="9" fill="#ffffff" stroke="#3f2614" stroke-width="1.5"/>
+  <circle cx="842" cy="550" r="9" fill="#ffffff" stroke="#3f2614" stroke-width="1.5"/>
+  <g font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">
+    <text x="190" y="546">1</text><text x="190" y="566">BAT +</text>
+    <text x="390" y="546">2</text><text x="390" y="566">VIN</text>
+    <text x="590" y="546">3</text><text x="590" y="566">GND</text>
+    <text x="790" y="546">4</text><text x="790" y="566">+5 V</text>
+  </g>
+
+  <!-- 7805: IN lug 2, GND lug 3, OUT lug 4; printed face toward you, heatsink behind -->
+  <rect x="520" y="110" width="140" height="70" rx="6" fill="#9aa3ab" stroke="#55606e" stroke-width="1.5"/>
+  <g stroke="#7d868e" stroke-width="3"><path d="M535 110 V95 M555 110 V95 M575 110 V95 M595 110 V95 M615 110 V95 M635 110 V95 M655 110 V95"/></g>
+  <text x="590" y="150" text-anchor="middle" font-size="12" font-weight="bold">heatsink (behind)</text>
+  <rect x="540" y="160" width="100" height="26" fill="#b8bcc2" stroke="#55606e"/>
+  <circle cx="590" cy="173" r="7" fill="#ffffff" stroke="#55606e"/>
+  <rect x="545" y="186" width="90" height="70" fill="#2b2b2b"/>
+  <text x="590" y="218" text-anchor="middle" font-weight="bold" fill="#ffffff">7805</text>
+  <text x="590" y="238" text-anchor="middle" font-size="11" fill="#dddddd">printed face to you</text>
+  <path d="M565 256 V290 H390 V465 M590 256 V465 M615 256 V290 H790 V465" stroke="#9aa0a6" stroke-width="4" fill="none"/>
+  <g font-size="12" font-weight="bold"><text x="440" y="282">IN</text><text x="598" y="300">GND</text><text x="720" y="282">OUT</text></g>
+
+  <!-- D1 1N4007: lug 1 (anode) -> lug 2 (cathode, band) -->
+  <path d="M190 465 L240 430 M340 430 L390 465" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+  <rect x="240" y="418" width="100" height="24" rx="10" fill="#222222"/>
+  <rect x="318" y="418" width="10" height="24" fill="#d0d4d8"/>
+  <text x="290" y="406" text-anchor="middle" font-weight="bold">D1 1N4007</text>
+  <text x="290" y="500" text-anchor="middle" font-size="11">band toward lug 2</text>
+
+  <!-- C1 100 nF and C2 10 uF between lug 2 and lug 3 -->
+  <path d="M390 465 L478 432 M502 432 L590 465" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+  <ellipse cx="490" cy="424" rx="18" ry="14" fill="#e8a33d" stroke="#8a5a12" stroke-width="1.5"/>
+  <text x="490" y="428" text-anchor="middle" font-size="10" font-weight="bold">104</text>
+  <text x="490" y="500" text-anchor="middle" font-size="12" font-weight="bold">C1 100 nF</text>
+  <path d="M390 465 L470 372 M510 372 L590 465" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+  <rect x="466" y="318" width="48" height="56" rx="7" fill="#1f4e9c" stroke="#0d2b5c" stroke-width="1.5"/>
+  <rect x="500" y="318" width="14" height="56" fill="#c9d4e8"/>
+  <text x="478" y="351" text-anchor="middle" font-weight="bold" fill="#ffffff">+</text>
+  <text x="507" y="351" text-anchor="middle" font-weight="bold" fill="#0d2b5c">-</text>
+  <text x="458" y="336" text-anchor="end" font-size="12" font-weight="bold">C2 10 uF</text>
+  <text x="458" y="352" text-anchor="end" font-size="11">+ on lug 2</text>
+
+  <!-- C3 100 nF and C4 100 uF between lug 3 and lug 4 -->
+  <path d="M590 465 L678 432 M702 432 L790 465" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+  <ellipse cx="690" cy="424" rx="18" ry="14" fill="#e8a33d" stroke="#8a5a12" stroke-width="1.5"/>
+  <text x="690" y="428" text-anchor="middle" font-size="10" font-weight="bold">104</text>
+  <text x="690" y="500" text-anchor="middle" font-size="12" font-weight="bold">C3 100 nF</text>
+  <path d="M590 465 L670 372 M710 372 L790 465" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+  <rect x="666" y="312" width="48" height="62" rx="7" fill="#1f4e9c" stroke="#0d2b5c" stroke-width="1.5"/>
+  <rect x="666" y="312" width="14" height="62" fill="#c9d4e8"/>
+  <text x="673" y="348" text-anchor="middle" font-weight="bold" fill="#0d2b5c">-</text>
+  <text x="700" y="348" text-anchor="middle" font-weight="bold" fill="#ffffff">+</text>
+  <text x="722" y="330" font-size="12" font-weight="bold">C4 100 uF</text>
+  <text x="722" y="346" font-size="11">+ on lug 4</text>
+
+  <!-- wires below -->
+  <path d="M190 662 V760 H120" stroke="#d62728" stroke-width="4" fill="none"/>
+  <path d="M590 662 V800 H120" stroke="#222222" stroke-width="4" fill="none"/>
+  <path d="M790 662 V760 H980" stroke="#e07b00" stroke-width="4" fill="none"/>
+  <path d="M600 662 L620 800 H980" stroke="#222222" stroke-width="4" fill="none"/>
+  <g font-size="13" font-weight="bold">
+    <text x="112" y="752" text-anchor="end" fill="#d62728">from the battery +</text>
+    <text x="112" y="768" text-anchor="end" font-size="11" font-weight="normal" fill="#d62728">via fuse F1 1 A and switch S1</text>
+    <text x="112" y="805" text-anchor="end">battery -</text>
+    <text x="988" y="765" fill="#e07b00">+5 V out</text>
+    <text x="988" y="805">GND out</text>
+    <text x="988" y="822" font-size="11" font-weight="normal">to Nano 5V/GND, AD9850,</text>
+    <text x="988" y="838" font-size="11" font-weight="normal">GPS and amplifier</text>
+  </g>
+
+  <!-- notes -->
+  <rect x="40" y="860" width="1020" height="85" rx="8" fill="#fafbfc" stroke="#c9ced6" stroke-width="1.5"/>
+  <g font-size="13">
+    <text x="56" y="884">Lugs: 1 battery + (after F1 and S1), D1 anode.  2 VIN: D1 cathode, 7805 IN, C1, C2 +.  3 GND: 7805 GND, C1, C2 -, C3, C4 -, battery -, GND out.</text>
+    <text x="56" y="904">4 +5 V: 7805 OUT, C3, C4 +, +5 V out.  Bend the 7805 legs apart carefully, close to the lugs.  The tab is GND: the heatsink may touch lug 3 only.</text>
+    <text x="56" y="924">Check before connecting the loads: 4.9-5.1 V between lug 4 and lug 3; reverse the battery for a moment and the output must stay at 0 V (D1).</text>
+  </g>
+  </g>
+</svg>

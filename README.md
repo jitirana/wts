@@ -58,12 +58,36 @@ Optional amplifier (BS170, about 50–200 mW), fed from **Sq Wave Out 1** instea
 
 PNG copies for viewing; the SVG files (`docs/*.svg`) are the sources.
 
-Amplifier assembly on a perfboard (2.54 mm holes, top view, with the hole map and the bridges on the copper side):
+Amplifier assembly on a 3 x 7 cm double-sided perfboard (2.54 mm plated holes, top view, with the hole map and the bridges on the bottom side). L1 can be a ready-made 10 uH inductor:
 
 ![WTS amplifier on a perfboard](docs/amplifier-perfboard.png)
 
+Or on a terminal strip (ponte de terminais), 7 lugs:
+
+![WTS amplifier on a terminal strip](docs/amplifier-strip.png)
+
 It needs no enable pin: when the DDS idles at 0 Hz, C1 + R1 pull the gate to 0 V. After adding it, measure the
 output power and set `POWER_DBM` (20 = 100 mW, 23 = 200 mW).
+
+### Power supply
+
+For a station that stays on: a 12 V battery (it may stay on a float charger) and a 7805 linear regulator feeding the 5 V
+of the Nano, the AD9850, the GPS and the amplifier. A phone charger alone adds mains ripple to the carrier (a copy
+120 Hz below it). Never a switching DC-DC module.
+
+![WTS power supply](docs/power-supply.png)
+
+Parts: 7805 (TO-220) + small heatsink, 1N4007, 2 × 100 nF (104), 10 uF 25 V, 100 uF 16 V, in-line fuse holder + 1 A
+fuse, on/off switch, 4.8 mm female spade terminals for the battery, red/black wire; at the AD9850 pins 100–470 uF 16 V +
+100 nF (104); a 12 V 1 A float charger (optional).
+
+On a terminal strip (4 lugs):
+
+![WTS power supply on a terminal strip](docs/power-strip.png)
+
+On the 3 x 7 cm perfboard (columns A–K; the amplifier fits in columns L–X):
+
+![WTS power supply on a perfboard](docs/power-perfboard.png)
 
 ## Configuration (top of `WTS/WTS.ino`)
 
