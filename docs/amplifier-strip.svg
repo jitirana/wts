@@ -76,8 +76,8 @@
     <path d="M728 236 L712 216"/>
   </g>
   <text x="740" y="182" text-anchor="middle" font-weight="bold">L1 choke</text>
-  <text x="652" y="246" text-anchor="end" font-size="12">10 turns on</text>
-  <text x="652" y="262" text-anchor="end" font-size="12">an FT37-43</text>
+  <text x="652" y="246" text-anchor="end" font-size="12">10 uH, or 10 turns</text>
+  <text x="652" y="262" text-anchor="end" font-size="12">on an FT37-43</text>
 
   <!-- C3 100 nF: lug 4 - lug 5 -->
   <path d="M652 405 L590 445 M678 405 L740 445" stroke="#9aa0a6" stroke-width="3" fill="none"/>

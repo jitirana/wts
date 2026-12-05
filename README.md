@@ -58,7 +58,7 @@ Optional amplifier (BS170, about 50–200 mW), fed from **Sq Wave Out 1** instea
 
 PNG copies for viewing; the SVG files (`docs/*.svg`) are the sources.
 
-Amplifier assembly on a perfboard (2.54 mm holes, top view, with the hole map and the bridges on the copper side):
+Amplifier assembly on a 3 x 7 cm double-sided perfboard (2.54 mm plated holes, top view, with the hole map and the bridges on the bottom side). L1 can be a ready-made 10 uH inductor:
 
 ![WTS amplifier on a perfboard](docs/amplifier-perfboard.png)
 
