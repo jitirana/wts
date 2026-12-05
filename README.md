@@ -77,6 +77,18 @@ of the Nano, the AD9850, the GPS and the amplifier. A phone charger alone adds m
 
 ![WTS power supply](docs/power-supply.png)
 
+Parts: 7805 (TO-220) + small heatsink, 1N4007, 2 × 100 nF (104), 10 uF 25 V, 100 uF 16 V, in-line fuse holder + 1 A
+fuse, on/off switch, 4.8 mm female spade terminals for the battery, red/black wire; at the AD9850 pins 100–470 uF 16 V +
+100 nF (104); a 12 V 1 A float charger (optional).
+
+On a terminal strip (4 lugs):
+
+![WTS power supply on a terminal strip](docs/power-strip.png)
+
+On the 3 x 7 cm perfboard (columns A–K; the amplifier fits in columns L–X):
+
+![WTS power supply on a perfboard](docs/power-perfboard.png)
+
 ## Configuration (top of `WTS/WTS.ino`)
 
 | Setting | Meaning |
