@@ -27,7 +27,7 @@
   <!-- fuse -->
   <rect x="280" y="208" width="60" height="24" rx="10" fill="#ffffff" stroke="#222" stroke-width="2"/>
   <path d="M286 220 H334" stroke="#222" stroke-width="1.5"/>
-  <text x="310" y="196" text-anchor="middle" font-weight="bold">F1 1 A</text>
+  <text x="310" y="196" text-anchor="middle" font-weight="bold">F1 1 A (T)</text>
   <text x="310" y="252" text-anchor="middle" font-size="12" fill="#55606e">fuse near the battery</text>
   <path d="M340 220 H400" stroke="#d62728" stroke-width="3"/>
   <!-- switch -->
@@ -49,8 +49,8 @@
   <text x="608" y="326" text-anchor="end" font-size="11" fill="#55606e">(104)</text>
   <path d="M700 220 V296 M686 296 H714 M686 308 Q700 300 714 308 M700 306 V420" stroke="#222" stroke-width="2.5" fill="none"/>
   <text x="694" y="290" text-anchor="end" font-size="12">+</text>
-  <text x="722" y="346" font-size="12" font-weight="bold">C2 10 uF</text>
-  <text x="722" y="362" font-size="11" fill="#55606e">25 V or more</text>
+  <text x="722" y="346" font-size="12" font-weight="bold">C2 1000 uF</text>
+  <text x="722" y="362" font-size="11" fill="#55606e">50 V (25 V or more)</text>
 
   <!-- ===== 7805 ===== -->
   <rect x="760" y="180" width="140" height="90" rx="6" fill="#e6f0fb" stroke="#1f5fa8" stroke-width="2"/>
@@ -85,7 +85,7 @@
     <text x="260" y="588" text-anchor="middle" font-size="12">5V pin and GND (not VIN)</text>
     <rect x="400" y="540" width="200" height="70" rx="8" fill="#f1ecfa" stroke="#6d3fc0" stroke-width="1.5"/>
     <text x="500" y="568" text-anchor="middle" font-weight="bold">AD9850</text>
-    <text x="500" y="588" text-anchor="middle" font-size="12">VCC and GND (+ C5 at the pins)</text>
+    <text x="500" y="588" text-anchor="middle" font-size="12">VCC and GND (+ C5, C6 at the pins)</text>
     <rect x="640" y="540" width="200" height="70" rx="8" fill="#eaf6ec" stroke="#2f7d4f" stroke-width="1.5"/>
     <text x="740" y="568" text-anchor="middle" font-weight="bold">GPS NEO-6M</text>
     <text x="740" y="588" text-anchor="middle" font-size="12">VCC and GND</text>
@@ -123,10 +123,10 @@
     <text x="56" y="714" font-weight="bold">Notes</text>
     <text x="56" y="736">1. Load about 150-200 mA (Nano 20, AD9850 80, GPS 45, amplifier 40 mA while transmitting); battery alone lasts about 1.5 days.</text>
     <text x="56" y="756">2. The 7805 drops (13.8 - 0.7 - 5) V x 0.2 A = about 1.6 W: use a small clip-on heatsink. Do not feed 12 V into the Nano VIN pin.</text>
-    <text x="56" y="776">3. C5: 100-470 uF + 100 nF right at the AD9850 VCC/GND pins (extra filtering for the DDS).</text>
+    <text x="56" y="776">3. C5 100 uF + C6 100 nF right at the AD9850 VCC/GND pins (extra filtering for the DDS; see docs/wiring).</text>
     <text x="56" y="796">4. The Nano USB can stay plugged in for uploads: the Nano diode keeps USB and the 5V pin apart.</text>
     <text x="56" y="816">5. Never use a switching DC-DC (buck) module here: it brings back the noise that the 7805 removes.</text>
     <text x="56" y="836">6. Phase 2 (amplifier on 12 V): take the amplifier drain supply from after D1 (12 V), not from the 7805.</text>
-    <text x="56" y="856">7. Parts: 7805 + heatsink, 1N4007, 1 A fuse + holder, switch, 2 x 100 nF (104), 10 uF 25 V, 100 uF 16 V, 100-470 uF 16 V.</text>
+    <text x="56" y="856">7. Parts: 7805 + heatsink, 1N4007, 1 A slow-blow fuse (T1A) + holder, switch, 2 x 100 nF (104), 1000 uF 50 V, 100 uF, 100 uF + 100 nF at the AD9850.</text>
   </g>
 </svg>
