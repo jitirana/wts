@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 900" width="1240" height="900" font-family="Arial, Helvetica, sans-serif" font-size="14">
-  <title>WTS wiring: Arduino Nano, NEO-6M GPS, AD9850, low-pass filter and 20 m dipole</title>
+  <title>WTS wiring: Arduino Nano, NEO-6M GPS, AD9850, low-pass filter and 40 m dipole</title>
   <rect x="0" y="0" width="1240" height="900" fill="#ffffff"/>
 
   <!-- ================= power ================= -->
@@ -110,7 +110,7 @@
   <rect x="880" y="690" width="200" height="110" rx="8" fill="#fff4e0" stroke="#b46900" stroke-width="2"/>
   <text x="980" y="718" text-anchor="middle" font-weight="bold" fill="#b46900">Low-pass filter</text>
   <text x="980" y="738" text-anchor="middle" font-size="12">40/30/20 m kit, BNC</text>
-  <text x="980" y="756" text-anchor="middle" font-size="12" font-weight="bold">both switches on 20</text>
+  <text x="980" y="756" text-anchor="middle" font-size="12" font-weight="bold">both switches on 40</text>
   <text x="890" y="788" font-size="12" font-weight="bold">IN</text>
   <text x="1070" y="788" text-anchor="end" font-size="12" font-weight="bold">OUT</text>
 
@@ -136,9 +136,9 @@
   <circle cx="786" cy="120" r="5" fill="#ffffff" stroke="#55606e" stroke-width="1.5"/>
   <circle cx="1214" cy="120" r="5" fill="#ffffff" stroke="#55606e" stroke-width="1.5"/>
   <path d="M990 128 Q996 145 1000 150 M1010 128 Q1004 145 1000 150" stroke="#b46900" stroke-width="2" fill="none"/>
-  <text x="890" y="108" text-anchor="middle" font-weight="bold">5.05 m</text>
-  <text x="1110" y="108" text-anchor="middle" font-weight="bold">5.05 m</text>
-  <text x="1000" y="62" text-anchor="middle" font-size="18" font-weight="bold" fill="#b46900">20 m dipole</text>
+  <text x="890" y="108" text-anchor="middle" font-weight="bold">10.1 m</text>
+  <text x="1110" y="108" text-anchor="middle" font-weight="bold">10.1 m</text>
+  <text x="1000" y="62" text-anchor="middle" font-size="18" font-weight="bold" fill="#b46900">40 m dipole (7.040 MHz)</text>
   <text x="1000" y="82" text-anchor="middle" font-size="12">centre: coax core to one arm, shield to the other</text>
   <text x="786" y="146" text-anchor="middle" font-size="11" fill="#55606e">insulator</text>
   <text x="1214" y="146" text-anchor="middle" font-size="11" fill="#55606e">insulator</text>
@@ -185,7 +185,7 @@
     <text x="72" y="768">20 cm test wire, no filter needed at ~1 mW).</text>
     <text x="56" y="788">6. GPS RX and Nano D5 stay unconnected.</text>
     <text x="56" y="808">7. Cut the dipole arms a little long, then trim for the</text>
-    <text x="72" y="824">lowest SWR at 14.097 MHz.</text>
+    <text x="72" y="824">lowest SWR at 7.040 MHz.</text>
     <text x="56" y="844">8. Amplifier (optional): see docs/amplifier.svg.</text>
     <text x="56" y="864" font-weight="bold">9. C5 100 uF + C6 100 nF on the AD9850 VCC/GND pins.</text>
   </g>

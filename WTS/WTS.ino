@@ -1,6 +1,6 @@
 // =====================================================
 // WTS - WSPR Transmitter System
-// v0.4.2
+// v0.5.0
 // Arduino Nano + AD9850 (HC-SR08) + GPS NEO-6M (sem PPS)
 //
 // Changes from v0.3.2:
@@ -18,6 +18,9 @@
 //         cold NEO-6M reports UTC with its firmware's old leap-second count
 //         (about 3 s off) until it has received the UTC parameters (up to
 //         12.5 min); the first spot after power-on showed DT -2.8 s
+// v0.5.0: 40 m (7.0401 MHz). The licence class C allows 7.000-7.047 MHz but
+//         not 20 m (Anatel Ato 926/2024). REF_CLOCK_HZ is per oscillator, so
+//         the 20 m calibration still applies.
 // =====================================================
 
 #include <Arduino.h>
@@ -38,7 +41,7 @@
 // Transmit frequency = centre of the 200 Hz WSPR window (Hz)
 //   80 m:  3570100    40 m:  7040100    30 m: 10140200
 //   20 m: 14097100    17 m: 18106100    15 m: 21096100
-#define WSPR_TX_HZ      14097100UL
+#define WSPR_TX_HZ      7040100UL    // 40 m (class C: 7.000-7.047 MHz)
 
 // Oscillator calibration. Nominal 125000000.
 // After a test: REF_CLOCK_HZ_new = REF_CLOCK_HZ * (received Hz / WSPR_TX_HZ)
@@ -471,7 +474,7 @@ void setup() {
   gpsSerial.begin(GPS_BAUD);
 
   Serial.println();
-  Serial.println(F("WTS - WSPR Transmitter System v0.4.2"));
+  Serial.println(F("WTS - WSPR Transmitter System v0.5.0"));
   Serial.println(F("Arduino Nano + AD9850 + NEO-6M"));
   Serial.print(F("Indicativo: "));  Serial.print(F(CALLSIGN));
   Serial.print(F(" | Locator: "));  Serial.print(F(LOCATOR));
