@@ -2,7 +2,7 @@
 
 A small WSPR beacon for station PU2TKN (HI03): an **Arduino Nano** drives an **AD9850** DDS module and takes UTC time
 from a **NEO-6M** GPS (no PPS pin). It transmits the standard WSPR message (callsign, 4-character locator, power) at the
-start of even UTC minutes, in a random share of the 2-minute slots.
+start of even UTC minutes, in a random share of the 2-minute slots. Band: **40 m** (7.0401 MHz).
 
 Companion projects: [WSM](https://github.com/jitirana/wsm) receives WSPR (useful to see this beacon's own spots and
 calibrate it); SSM monitors VLF/SID.
@@ -34,23 +34,24 @@ AD9850 (Sine Out 2 or Sq Out 1) -> [amplifier] -> band LOW-PASS FILTER -> BNC/SO
 ```
 
 The low-pass filter is required before any real antenna: the DDS (and even more a square-wave amplifier) puts out
-harmonics outside the band. A 20 m, 5-pole Butterworth (50 ohm, corner about 16 MHz): C 120 pF – L 0.8 uH – C 390 pF –
-L 0.8 uH – C 120 pF (NP0/C0G capacitors; L = about 16 turns on a T37-6 or 14 on a T37-2 toroid). Calculated values:
-check the harmonics (28.19 and 42.29 MHz) with a receiver.
+harmonics outside the band. The 40/30/20 m kit with both switches on **40** does this. Home-made alternative for 40 m,
+5-pole Butterworth (50 ohm, corner about 8 MHz): C 220 pF + 22 pF – L 1.6 uH – C 820 pF – L 1.6 uH – C 220 pF + 22 pF
+(NP0/C0G capacitors; L = about 20 turns on a T37-2 toroid). Calculated values: check the harmonics (14.08 and
+21.12 MHz) with a receiver.
 
 Keep the transmit antenna away from the receive antennas of the station (the RSP2 longwire); never share one antenna.
 
 ### Wiring diagrams
 
-Complete station: Nano, GPS, AD9850, 100 nF capacitor, short coax, low-pass filter, choke and 20 m dipole.
+Complete station: Nano, GPS, AD9850, 100 nF capacitor, short coax, low-pass filter, choke and 40 m dipole.
 
 ![WTS wiring](docs/wiring.png)
 
 1. Wire the Nano to the GPS and the AD9850 as in the tables above (5 V and GND shared by all three).
 2. Solder the 100 nF capacitor to **Sine Wave Out 2**; its other leg goes to the core of a short RG-58 (10–30 cm).
 3. Solder the coax shield (braid) to the AD9850 **GND** pin of the same row.
-4. BNC male on the other end of the short coax, into the filter **IN** (kit: both switches on 20).
-5. Filter **OUT** → 50 ohm coax → choke at the feed point → dipole (2 × 5.05 m, trimmed for the lowest SWR).
+4. BNC male on the other end of the short coax, into the filter **IN** (kit: both switches on **40**).
+5. Filter **OUT** → 50 ohm coax → choke at the feed point → dipole (2 × 10.1 m, trimmed for the lowest SWR at 7.040 MHz).
 
 Optional amplifier (BS170, about 50–200 mW), fed from **Sq Wave Out 1** instead of Sine Wave Out 2:
 
@@ -105,10 +106,10 @@ On the 3 x 7 cm perfboard (columns A–K; the amplifier fits in columns L–X):
 ### Calibration
 
 1. Let the board warm up about 15 minutes, then let it transmit next to a WSPR receiver (WSJT-X in WSPR mode, dial
-   14.095600 MHz USB, or WSM).
+   7.038600 MHz USB, or WSM).
 2. Frequency: read the frequency of the PU2TKN spot and set
    `REF_CLOCK_HZ = REF_CLOCK_HZ × received_Hz / WSPR_TX_HZ`.
-   Example: 125000000 × 14097250 / 14097100 ≈ 125001330.
+   Example: 125000000 × 7040175 / 7040100 ≈ 125001332.
 3. Time: read the **DT** column. DT > 0 (late) → increase `NMEA_LATENCY_MS`; DT < 0 → decrease it. Aim for |DT| < 0.5 s.
 
 ## Building
@@ -126,4 +127,6 @@ It must end with `all tests passed`.
 
 ## Licence and legal
 
-Transmitting needs an amateur radio licence that allows the band and power in use.
+Transmitting needs an amateur radio licence that allows the band and power in use. PU2TKN is class C: 40 m
+7.000–7.047 MHz is allowed (the WSPR window 7.0400–7.0402 MHz is inside it); 20 m is class A only
+(Anatel Ato 926/2024). Receiving is free on any band.

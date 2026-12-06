@@ -84,6 +84,12 @@ int main() {
   }
   OK("tone frequencies within 0.03 Hz");
 
+  // band: the whole signal must stay in the WSPR window and in the licence
+  // class C segment of 40 m (7.000-7.047 MHz)
+  assert(WSPR_TX_HZ - 100 >= 7040000UL && WSPR_TX_HZ + 100 <= 7040200UL);
+  assert(WSPR_TX_HZ + 6 < 7047000UL);
+  OK("40 m: signal inside 7.0400-7.0402 MHz (class C segment)");
+
   // NMEA: empty fields keep their place; checksum; RMC 'V' clears the fix
   feed("$GPRMC,123519.00,A,0639.42,S,03859.48,W,0.1,0.0,041226,,,A*00");
   feed("$GPGGA,123519.00,0639.42,S,03859.48,W,1,07,1.2,264.0,M,-10.0,M,,*00");
