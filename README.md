@@ -43,6 +43,10 @@ with a receiver. (The earlier Butterworth version with an 8 MHz corner had an in
 
 ![WTS 40 m low-pass filter](docs/lpf-40m.png)
 
+Built on copper-clad board with three cut islands, or on a 5-lug terminal strip:
+
+![WTS 40 m low-pass filter, build](docs/lpf-40m-build.png)
+
 Keep the transmit antenna away from the receive antennas of the station (the RSP2 longwire); never share one antenna.
 
 ### Wiring diagrams

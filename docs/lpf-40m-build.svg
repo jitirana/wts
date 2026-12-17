@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1380" width="1300" height="1380" font-family="Arial, Helvetica, sans-serif" font-size="14">
+<title>WTS 40 m low-pass filter built on copper-clad board (islands) and on a terminal strip</title>
+<rect width="1300" height="1380" fill="#ffffff"/>
+<text x="650" y="40" font-size="20" text-anchor="middle" fill="#222" font-weight="bold">40 m low-pass filter: two ways to build it</text>
+<text x="650" y="64" font-size="13" text-anchor="middle" fill="#55606e">Same circuit as docs/lpf-40m: C1 470+22 pF, L1 1.5 uH, C2 390+330+120 pF, L2 1.5 uH, C3 470+22 pF. All capacitors NP0/C0G.</text>
+<rect x="20" y="85" width="1260" height="590" rx="8" fill="none" stroke="#c9ced6"/>
+<text x="36" y="112" font-size="17" text-anchor="start" fill="#222" font-weight="bold">A. Copper-clad board with islands (top view, about 9 x 4 cm)</text>
+<text x="36" y="134" font-size="13" text-anchor="start" fill="#55606e">The whole copper surface is GND. The three islands are cut free from it and carry the signal line.</text>
+<rect x="150" y="200" width="1000" height="330" rx="6" fill="#d98c4a" stroke="#8a4f1d" stroke-width="2"/>
+<text x="1138" y="516" font-size="14" text-anchor="end" fill="#5a2f0c" font-weight="bold">copper = GND</text>
+<rect x="268" y="268" width="64" height="64" rx="4" fill="#6b3a15"/>
+<rect x="274" y="274" width="52" height="52" rx="3" fill="#f0b27a" stroke="#8a4f1d" stroke-width="1"/>
+<rect x="618" y="268" width="64" height="64" rx="4" fill="#6b3a15"/>
+<rect x="624" y="274" width="52" height="52" rx="3" fill="#f0b27a" stroke="#8a4f1d" stroke-width="1"/>
+<rect x="968" y="268" width="64" height="64" rx="4" fill="#6b3a15"/>
+<rect x="974" y="274" width="52" height="52" rx="3" fill="#f0b27a" stroke="#8a4f1d" stroke-width="1"/>
+<text x="300" y="305" font-size="11" text-anchor="middle" fill="#5a2f0c" font-weight="bold">IN</text>
+<text x="650" y="305" font-size="11" text-anchor="middle" fill="#5a2f0c" font-weight="bold">MID</text>
+<text x="1000" y="305" font-size="11" text-anchor="middle" fill="#5a2f0c" font-weight="bold">OUT</text>
+<path d="M40 300 H170" stroke="#333" stroke-width="12" stroke-linecap="round"/>
+<path d="M170 300 H200" stroke="#b8b8b8" stroke-width="8"/>
+<path d="M200 300 H285" stroke="#0e7490" stroke-width="3"/>
+<path d="M175 296 L175 250" stroke="#b8b8b8" stroke-width="5"/>
+<text x="40" y="280" font-size="13" text-anchor="start" fill="#222" font-weight="bold">IN: short RG-58</text>
+<text x="40" y="355" font-size="12" text-anchor="start" fill="#55606e">braid soldered</text>
+<text x="40" y="371" font-size="12" text-anchor="start" fill="#55606e">to the copper,</text>
+<text x="40" y="387" font-size="12" text-anchor="start" fill="#55606e">core to the island</text>
+<path d="M1130 300 H1260" stroke="#333" stroke-width="12" stroke-linecap="round"/>
+<path d="M1100 300 H1130" stroke="#b8b8b8" stroke-width="8"/>
+<path d="M1015 300 H1100" stroke="#0e7490" stroke-width="3"/>
+<path d="M1125 296 L1125 250" stroke="#b8b8b8" stroke-width="5"/>
+<text x="1260" y="280" font-size="13" text-anchor="end" fill="#222" font-weight="bold">OUT: RG-58 to antenna</text>
+<path d="M461 253 L310 300 M489 253 L640 300" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+<rect x="445" y="211" width="60" height="44" rx="6" fill="#2f7fd1" stroke="#1d4f86" stroke-width="2"/>
+<rect x="455" y="211" width="40" height="9" fill="#1b1b1b"/>
+<text x="475" y="243" font-size="11" text-anchor="middle" fill="#fff" font-weight="bold">1.5 uH</text>
+<text x="475" y="201" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">L1</text>
+<path d="M811 253 L660 300 M839 253 L990 300" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+<rect x="795" y="211" width="60" height="44" rx="6" fill="#2f7fd1" stroke="#1d4f86" stroke-width="2"/>
+<rect x="805" y="211" width="40" height="9" fill="#1b1b1b"/>
+<text x="825" y="243" font-size="11" text-anchor="middle" fill="#fff" font-weight="bold">1.5 uH</text>
+<text x="825" y="201" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">L2</text>
+<path d="M247 420 L290 320 M263 420 L255 470" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+<ellipse cx="255" cy="410" rx="22" ry="17" fill="#e8a33d" stroke="#8a5a12" stroke-width="1.5"/>
+<text x="255" y="414" font-size="11" text-anchor="middle" fill="#222" font-weight="bold">471</text>
+<path d="M337 420 L310 320 M353 420 L345 470" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+<ellipse cx="345" cy="410" rx="22" ry="17" fill="#e8a33d" stroke="#8a5a12" stroke-width="1.5"/>
+<text x="345" y="414" font-size="11" text-anchor="middle" fill="#222" font-weight="bold">22</text>
+<text x="300" y="500" font-size="14" text-anchor="middle" fill="#6d3fc0" font-weight="bold">C1</text>
+<path d="M572 420 L640 320 M588 420 L580 470" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+<ellipse cx="580" cy="410" rx="22" ry="17" fill="#e8a33d" stroke="#8a5a12" stroke-width="1.5"/>
+<text x="580" y="414" font-size="11" text-anchor="middle" fill="#222" font-weight="bold">391</text>
+<path d="M642 430 L650 320 M658 430 L650 480" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+<ellipse cx="650" cy="420" rx="22" ry="17" fill="#e8a33d" stroke="#8a5a12" stroke-width="1.5"/>
+<text x="650" y="424" font-size="11" text-anchor="middle" fill="#222" font-weight="bold">331</text>
+<path d="M712 420 L660 320 M728 420 L720 470" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+<ellipse cx="720" cy="410" rx="22" ry="17" fill="#e8a33d" stroke="#8a5a12" stroke-width="1.5"/>
+<text x="720" y="414" font-size="11" text-anchor="middle" fill="#222" font-weight="bold">121</text>
+<text x="650" y="512" font-size="14" text-anchor="middle" fill="#6d3fc0" font-weight="bold">C2</text>
+<path d="M947 420 L990 320 M963 420 L955 470" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+<ellipse cx="955" cy="410" rx="22" ry="17" fill="#e8a33d" stroke="#8a5a12" stroke-width="1.5"/>
+<text x="955" y="414" font-size="11" text-anchor="middle" fill="#222" font-weight="bold">471</text>
+<path d="M1037 420 L1010 320 M1053 420 L1045 470" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+<ellipse cx="1045" cy="410" rx="22" ry="17" fill="#e8a33d" stroke="#8a5a12" stroke-width="1.5"/>
+<text x="1045" y="414" font-size="11" text-anchor="middle" fill="#222" font-weight="bold">22</text>
+<text x="1000" y="500" font-size="14" text-anchor="middle" fill="#6d3fc0" font-weight="bold">C3</text>
+<circle cx="255" cy="470" r="5" fill="#c0c0c0" stroke="#666"/>
+<circle cx="345" cy="470" r="5" fill="#c0c0c0" stroke="#666"/>
+<circle cx="580" cy="470" r="5" fill="#c0c0c0" stroke="#666"/>
+<circle cx="650" cy="480" r="5" fill="#c0c0c0" stroke="#666"/>
+<circle cx="720" cy="470" r="5" fill="#c0c0c0" stroke="#666"/>
+<circle cx="955" cy="470" r="5" fill="#c0c0c0" stroke="#666"/>
+<circle cx="1045" cy="470" r="5" fill="#c0c0c0" stroke="#666"/>
+<circle cx="175" cy="250" r="5" fill="#c0c0c0" stroke="#666"/>
+<circle cx="1125" cy="250" r="5" fill="#c0c0c0" stroke="#666"/>
+<text x="40" y="580" font-size="14" text-anchor="start" fill="#222" font-weight="bold">Making the islands:</text>
+<text x="60" y="602" font-size="13" text-anchor="start" fill="#222">• cut a square with a hacksaw or a utility knife (two passes each side), peel the copper in the gap; check with the multimeter</text>
+<text x="60" y="622" font-size="13" text-anchor="start" fill="#222">   that no island beeps to GND</text>
+<text x="60" y="642" font-size="13" text-anchor="start" fill="#222">• or glue small squares of PCB (copper up) on the board with super glue ("Manhattan" style), no cutting needed</text>
+<text x="60" y="662" font-size="13" text-anchor="start" fill="#222">• capacitor ground legs: solder straight on the copper, as short as possible; the board goes inside a metal box or stays as is</text>
+<rect x="20" y="700" width="1260" height="660" rx="8" fill="none" stroke="#c9ced6"/>
+<text x="36" y="727" font-size="17" text-anchor="start" fill="#222" font-weight="bold">B. Terminal strip (ponte de terminais), 5 lugs, front view</text>
+<text x="36" y="749" font-size="13" text-anchor="start" fill="#55606e">Inductors and coax above the strip; capacitors below, to the lug tips. Lugs 2 and 4 are GND, joined by a bare wire.</text>
+<rect x="237" y="960" width="26" height="220" rx="4" fill="#c9ccd1" stroke="#8a8f96" stroke-width="1.5"/>
+<circle cx="250" cy="985" r="6" fill="#fff" stroke="#8a8f96" stroke-width="1.5"/>
+<circle cx="250" cy="1162" r="5" fill="#fff" stroke="#8a8f96" stroke-width="1.5"/>
+<rect x="437" y="960" width="26" height="220" rx="4" fill="#c9ccd1" stroke="#8a8f96" stroke-width="1.5"/>
+<circle cx="450" cy="985" r="6" fill="#fff" stroke="#8a8f96" stroke-width="1.5"/>
+<circle cx="450" cy="1162" r="5" fill="#fff" stroke="#8a8f96" stroke-width="1.5"/>
+<rect x="637" y="960" width="26" height="220" rx="4" fill="#c9ccd1" stroke="#8a8f96" stroke-width="1.5"/>
+<circle cx="650" cy="985" r="6" fill="#fff" stroke="#8a8f96" stroke-width="1.5"/>
+<circle cx="650" cy="1162" r="5" fill="#fff" stroke="#8a8f96" stroke-width="1.5"/>
+<rect x="837" y="960" width="26" height="220" rx="4" fill="#c9ccd1" stroke="#8a8f96" stroke-width="1.5"/>
+<circle cx="850" cy="985" r="6" fill="#fff" stroke="#8a8f96" stroke-width="1.5"/>
+<circle cx="850" cy="1162" r="5" fill="#fff" stroke="#8a8f96" stroke-width="1.5"/>
+<rect x="1037" y="960" width="26" height="220" rx="4" fill="#c9ccd1" stroke="#8a8f96" stroke-width="1.5"/>
+<circle cx="1050" cy="985" r="6" fill="#fff" stroke="#8a8f96" stroke-width="1.5"/>
+<circle cx="1050" cy="1162" r="5" fill="#fff" stroke="#8a8f96" stroke-width="1.5"/>
+<rect x="170" y="1040" width="960" height="60" rx="6" fill="#6b4226" stroke="#3f2614" stroke-width="2"/>
+<circle cx="198" cy="1070" r="9" fill="#fff" stroke="#3f2614" stroke-width="1.5"/>
+<circle cx="1102" cy="1070" r="9" fill="#fff" stroke="#3f2614" stroke-width="1.5"/>
+<text x="250" y="1066" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">1</text>
+<text x="250" y="1086" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">IN</text>
+<text x="450" y="1066" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">2</text>
+<text x="450" y="1086" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">GND</text>
+<text x="650" y="1066" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">3</text>
+<text x="650" y="1086" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">MID</text>
+<text x="850" y="1066" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">4</text>
+<text x="850" y="1086" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">GND</text>
+<text x="1050" y="1066" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">5</text>
+<text x="1050" y="1086" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">OUT</text>
+<path d="M120 810 H200" stroke="#333" stroke-width="12" stroke-linecap="round"/>
+<path d="M200 810 L250 985" stroke="#0e7490" stroke-width="3"/>
+<path d="M205 816 Q330 850 450 985" stroke="#b8b8b8" stroke-width="5" fill="none"/>
+<text x="110" y="800" font-size="13" text-anchor="start" fill="#222" font-weight="bold">IN: RG-58</text>
+<text x="110" y="840" font-size="12" text-anchor="start" fill="#0e7490">core → 1</text>
+<text x="110" y="856" font-size="12" text-anchor="start" fill="#666">braid → 2</text>
+<path d="M1100 810 H1180" stroke="#333" stroke-width="12" stroke-linecap="round"/>
+<path d="M1100 810 L1050 985" stroke="#0e7490" stroke-width="3"/>
+<path d="M1095 816 Q970 850 850 985" stroke="#b8b8b8" stroke-width="5" fill="none"/>
+<text x="1190" y="800" font-size="13" text-anchor="end" fill="#222" font-weight="bold">OUT: RG-58</text>
+<text x="1190" y="840" font-size="12" text-anchor="end" fill="#0e7490">core → 5</text>
+<text x="1190" y="856" font-size="12" text-anchor="end" fill="#666">braid → 4</text>
+<path d="M436 913 L250 985 M464 913 L650 985" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+<rect x="420" y="871" width="60" height="44" rx="6" fill="#2f7fd1" stroke="#1d4f86" stroke-width="2"/>
+<rect x="430" y="871" width="40" height="9" fill="#1b1b1b"/>
+<text x="450" y="903" font-size="11" text-anchor="middle" fill="#fff" font-weight="bold">1.5 uH</text>
+<text x="450" y="861" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">L1 (1 → 3)</text>
+<path d="M836 913 L650 985 M864 913 L1050 985" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+<rect x="820" y="871" width="60" height="44" rx="6" fill="#2f7fd1" stroke="#1d4f86" stroke-width="2"/>
+<rect x="830" y="871" width="40" height="9" fill="#1b1b1b"/>
+<text x="850" y="903" font-size="11" text-anchor="middle" fill="#fff" font-weight="bold">1.5 uH</text>
+<text x="850" y="861" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">L2 (3 → 5)</text>
+<path d="M312 1225 L250 1162 M328 1225 L450 1162" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+<ellipse cx="320" cy="1237" rx="22" ry="17" fill="#e8a33d" stroke="#8a5a12" stroke-width="1.5"/>
+<text x="320" y="1241" font-size="11" text-anchor="middle" fill="#222" font-weight="bold">471</text>
+<path d="M372 1225 L250 1162 M388 1225 L450 1162" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+<ellipse cx="380" cy="1237" rx="22" ry="17" fill="#e8a33d" stroke="#8a5a12" stroke-width="1.5"/>
+<text x="380" y="1241" font-size="11" text-anchor="middle" fill="#222" font-weight="bold">22</text>
+<text x="350" y="1282" font-size="13" text-anchor="middle" fill="#6d3fc0" font-weight="bold">C1: 1 → 2</text>
+<path d="M542 1225 L450 1162 M558 1225 L650 1162" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+<ellipse cx="550" cy="1237" rx="22" ry="17" fill="#e8a33d" stroke="#8a5a12" stroke-width="1.5"/>
+<text x="550" y="1241" font-size="11" text-anchor="middle" fill="#222" font-weight="bold">391</text>
+<text x="550" y="1282" font-size="13" text-anchor="middle" fill="#6d3fc0" font-weight="bold">C2a: 3 → 2</text>
+<path d="M712 1225 L650 1162 M728 1225 L850 1162" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+<ellipse cx="720" cy="1237" rx="22" ry="17" fill="#e8a33d" stroke="#8a5a12" stroke-width="1.5"/>
+<text x="720" y="1241" font-size="11" text-anchor="middle" fill="#222" font-weight="bold">331</text>
+<path d="M772 1225 L650 1162 M788 1225 L850 1162" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+<ellipse cx="780" cy="1237" rx="22" ry="17" fill="#e8a33d" stroke="#8a5a12" stroke-width="1.5"/>
+<text x="780" y="1241" font-size="11" text-anchor="middle" fill="#222" font-weight="bold">121</text>
+<text x="750" y="1282" font-size="13" text-anchor="middle" fill="#6d3fc0" font-weight="bold">C2b: 3 → 4</text>
+<path d="M912 1225 L850 1162 M928 1225 L1050 1162" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+<ellipse cx="920" cy="1237" rx="22" ry="17" fill="#e8a33d" stroke="#8a5a12" stroke-width="1.5"/>
+<text x="920" y="1241" font-size="11" text-anchor="middle" fill="#222" font-weight="bold">22</text>
+<path d="M972 1225 L850 1162 M988 1225 L1050 1162" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+<ellipse cx="980" cy="1237" rx="22" ry="17" fill="#e8a33d" stroke="#8a5a12" stroke-width="1.5"/>
+<text x="980" y="1241" font-size="11" text-anchor="middle" fill="#222" font-weight="bold">471</text>
+<text x="950" y="1282" font-size="13" text-anchor="middle" fill="#6d3fc0" font-weight="bold">C3: 5 → 4</text>
+<path d="M450 1180 V1289 H850 V1180" stroke="#777" stroke-width="3" fill="none"/>
+<text x="650" y="1307" font-size="12" text-anchor="middle" fill="#55606e">bare wire joins lugs 2 and 4 (GND)</text>
+<text x="36" y="1345" font-size="13" text-anchor="start" fill="#55606e">Fix the strip with its screws to a metal box or a scrap of copper board, and tie lug 2 to it: that is the GND of the whole filter.</text>
+</svg>
