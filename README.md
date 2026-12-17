@@ -84,15 +84,17 @@ output power and set `POWER_DBM` (20 = 100 mW, 23 = 200 mW).
 
 ### Power supply
 
-For a station that stays on: a 12 V battery (it may stay on a float charger) and a 7805 linear regulator feeding the 5 V
-of the Nano, the AD9850, the GPS and the amplifier. A phone charger alone adds mains ripple to the carrier (a copy
-120 Hz below it). Never a switching DC-DC module.
+For a station that stays on: a 12 V 3 A wall adapter (XTRAD XT-6012, switching) through a P4 female jack with screw
+terminals, and a 7805 linear regulator feeding the 5 V of the Nano, the AD9850, the GPS and the amplifier. The adapter
+has almost no 120 Hz ripple and the 7805 cleans the rest; a phone charger alone added mains ripple to the carrier (a copy
+120 Hz below it). A 12 V battery (on a float charger) is still a valid alternative. Never a switching DC-DC module after
+the adapter; if a self-spot shows noise, add a clip-on ferrite on the adapter cable.
 
 ![WTS power supply](docs/power-supply.png)
 
-Parts: 7805 (TO-220) + small heatsink, 1N4007, 2 × 100 nF (104), 1000 uF 50 V (C2), 100 uF 16 V (C4), in-line fuse holder + 1 A
-slow-blow fuse, on/off switch, 4.8 mm female spade terminals for the battery, red/black wire; at the AD9850 pins 100–470 uF 16 V +
-100 nF (104); a 12 V 1 A float charger (optional).
+Parts: 12 V 3 A adapter + P4 female jack with screw terminals, 7805 (TO-220) + small heatsink, 1N4007, 2 × 100 nF (104), 1000 uF 50 V (C2), 100 uF 16 V (C4), in-line fuse holder + 1 A
+slow-blow fuse, on/off switch, red/black wire; at the AD9850 pins 100–470 uF 16 V +
+100 nF (104).
 
 On a terminal strip (4 lugs):
 
