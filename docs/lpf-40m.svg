@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 900" width="1100" height="900" font-family="Arial, Helvetica, sans-serif" font-size="14">
+  <title>WTS home-made 40 m low-pass filter: 5-pole Chebyshev, 50 ohm</title>
+  <rect x="0" y="0" width="1100" height="900" fill="#ffffff"/>
+  <text x="550" y="40" text-anchor="middle" font-size="20" font-weight="bold">Home-made 40 m low-pass filter (5-pole Chebyshev 0.1 dB, 50 ohm, edge 7.5 MHz)</text>
+  <text x="550" y="62" text-anchor="middle" font-size="13" fill="#55606e">Between the AD9850 / amplifier and the antenna coax. Same job as the kit on 40; use one or the other.</text>
+
+  <!-- ===== schematic ===== -->
+  <rect x="20" y="80" width="1060" height="290" rx="8" fill="none" stroke="#c9ced6"/>
+  <text x="36" y="104" font-weight="bold" font-size="16">1. Schematic</text>
+  <!-- ground rail -->
+  <path d="M90 320 H1010" stroke="#222" stroke-width="3"/>
+  <text x="550" y="350" text-anchor="middle" font-size="12" fill="#55606e">GND: box, both connector shells and all capacitor ground legs (short, wide)</text>
+  <!-- IN -->
+  <circle cx="90" cy="170" r="14" fill="#fff" stroke="#222" stroke-width="3"/><circle cx="90" cy="170" r="4" fill="#222"/>
+  <text x="90" y="140" text-anchor="middle" font-weight="bold">IN</text>
+  <text x="68" y="205" text-anchor="end" font-size="12" fill="#55606e">BNC</text>
+  <path d="M90 184 V320" stroke="#222" stroke-width="2" stroke-dasharray="4 3"/>
+  <!-- OUT -->
+  <circle cx="1010" cy="170" r="14" fill="#fff" stroke="#222" stroke-width="3"/><circle cx="1010" cy="170" r="4" fill="#222"/>
+  <text x="1010" y="140" text-anchor="middle" font-weight="bold">OUT</text>
+  <text x="1010" y="205" text-anchor="middle" font-size="12" fill="#55606e">to antenna</text>
+  <path d="M1010 184 V320" stroke="#222" stroke-width="2" stroke-dasharray="4 3"/>
+  <!-- top line pieces -->
+  <path d="M104 170 H330 M470 170 H630 M770 170 H996" stroke="#0e7490" stroke-width="3"/>
+  <!-- L1 -->
+  <path d="M330 170 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0" stroke="#b45309" stroke-width="3" fill="none"/>
+  <text x="400" y="138" text-anchor="middle" font-weight="bold">L1 1.45 uH</text>
+  <text x="400" y="122" text-anchor="middle" font-size="12" fill="#55606e">19 turns, T37-2</text>
+  <!-- L2 -->
+  <path d="M630 170 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0" stroke="#b45309" stroke-width="3" fill="none"/>
+  <text x="700" y="138" text-anchor="middle" font-weight="bold">L2 1.45 uH</text>
+  <text x="700" y="122" text-anchor="middle" font-size="12" fill="#55606e">19 turns, T37-2</text>
+
+  <!-- capacitor macro: node at (x,170), plates at y 240/252 -->
+  <!-- C1 = 470 + 22 -->
+  <circle cx="220" cy="170" r="5" fill="#222"/>
+  <path d="M220 170 V200 M195 200 H245 M195 200 V240 M245 200 V240 M180 240 H210 M180 252 H210 M230 240 H260 M230 252 H260 M195 252 V290 M245 252 V290 M195 290 H245 M220 290 V320" stroke="#222" stroke-width="3" fill="none"/>
+  <text x="152" y="250" text-anchor="end" font-size="13">470</text>
+  <text x="275" y="250" font-size="13">22</text>
+  <text x="220" y="226" text-anchor="middle" font-weight="bold" font-size="13" fill="#6d3fc0">C1</text>
+  <text x="220" y="390" text-anchor="middle" font-size="12" fill="#55606e"></text>
+  <!-- C2 = 390 + 330 + 120 -->
+  <circle cx="550" cy="170" r="5" fill="#222"/>
+  <path d="M550 170 V200 M505 200 H595 M505 200 V240 M550 200 V240 M595 200 V240 M490 240 H520 M490 252 H520 M535 240 H565 M535 252 H565 M580 240 H610 M580 252 H610 M505 252 V290 M550 252 V290 M595 252 V290 M505 290 H595 M550 290 V320" stroke="#222" stroke-width="3" fill="none"/>
+  <text x="482" y="250" text-anchor="end" font-size="13">390</text>
+  <text x="618" y="250" font-size="13">330, 120</text>
+  <text x="550" y="194" text-anchor="middle" font-weight="bold" font-size="13" fill="#6d3fc0"></text>
+  <text x="575" y="226" font-weight="bold" font-size="13" fill="#6d3fc0">C2</text>
+  <!-- C3 = 470 + 22 -->
+  <circle cx="880" cy="170" r="5" fill="#222"/>
+  <path d="M880 170 V200 M855 200 H905 M855 200 V240 M905 200 V240 M840 240 H870 M840 252 H870 M890 240 H920 M890 252 H920 M855 252 V290 M905 252 V290 M855 290 H905 M880 290 V320" stroke="#222" stroke-width="3" fill="none"/>
+  <text x="812" y="250" text-anchor="end" font-size="13">470</text>
+  <text x="935" y="250" font-size="13">22</text>
+  <text x="880" y="226" text-anchor="middle" font-weight="bold" font-size="13" fill="#6d3fc0">C3</text>
+
+  <!-- value boxes -->
+  <rect x="150" y="80" width="0" height="0"/>
+  <text x="220" y="305" text-anchor="middle" font-size="12" fill="#6d3fc0"></text>
+
+  <!-- ===== parts ===== -->
+  <rect x="20" y="390" width="520" height="250" rx="8" fill="none" stroke="#c9ced6"/>
+  <text x="36" y="414" font-weight="bold" font-size="16">2. Parts (all capacitors NP0/C0G, 50 V or more)</text>
+  <text x="40" y="444">C1, C3  492 pF each = 470 pF (471) + 22 pF in parallel</text>
+  <text x="40" y="468">C2  840 pF = 390 pF (391) + 330 pF (331) + 120 pF (121)</text>
+  <text x="60" y="488" font-size="12" fill="#55606e">or 470 pF + 390 pF = 860 pF (also fine)</text>
+  <text x="40" y="514">L1, L2  1.45 uH = 19 turns on a T37-2 (red) toroid</text>
+  <text x="60" y="534" font-size="12" fill="#55606e">0.5 mm (24 AWG) enamelled wire, about 30 cm per coil</text>
+  <text x="40" y="560">Box: small metal box (or a PCB-scrap ground plane),</text>
+  <text x="60" y="580">2 BNC (or SO-239) panel connectors</text>
+  <text x="40" y="612" font-size="12" fill="#55606e">Counts: 471 x2, 22 x2, 391 x1, 331 x1, 121 x1 (or 471 x3, 22 x2, 391 x1).</text>
+
+  <!-- ===== toroid ===== -->
+  <rect x="560" y="390" width="520" height="250" rx="8" fill="none" stroke="#c9ced6"/>
+  <text x="576" y="414" font-weight="bold" font-size="16">3. Winding the toroid</text>
+  <circle cx="680" cy="525" r="70" fill="#c0392b"/>
+  <circle cx="680" cy="525" r="36" fill="#fff"/>
+  <g stroke="#b45309" stroke-width="3">
+    <line x1="680" y1="455" x2="680" y2="489" transform="rotate(-120 680 525)"/>
+    <line x1="680" y1="455" x2="680" y2="489" transform="rotate(-105 680 525)"/>
+    <line x1="680" y1="455" x2="680" y2="489" transform="rotate(-90 680 525)"/>
+    <line x1="680" y1="455" x2="680" y2="489" transform="rotate(-75 680 525)"/>
+    <line x1="680" y1="455" x2="680" y2="489" transform="rotate(-60 680 525)"/>
+    <line x1="680" y1="455" x2="680" y2="489" transform="rotate(-45 680 525)"/>
+    <line x1="680" y1="455" x2="680" y2="489" transform="rotate(-30 680 525)"/>
+    <line x1="680" y1="455" x2="680" y2="489" transform="rotate(-15 680 525)"/>
+    <line x1="680" y1="455" x2="680" y2="489" transform="rotate(0 680 525)"/>
+    <line x1="680" y1="455" x2="680" y2="489" transform="rotate(15 680 525)"/>
+    <line x1="680" y1="455" x2="680" y2="489" transform="rotate(30 680 525)"/>
+    <line x1="680" y1="455" x2="680" y2="489" transform="rotate(45 680 525)"/>
+    <line x1="680" y1="455" x2="680" y2="489" transform="rotate(60 680 525)"/>
+    <line x1="680" y1="455" x2="680" y2="489" transform="rotate(75 680 525)"/>
+    <line x1="680" y1="455" x2="680" y2="489" transform="rotate(90 680 525)"/>
+    <line x1="680" y1="455" x2="680" y2="489" transform="rotate(105 680 525)"/>
+    <line x1="680" y1="455" x2="680" y2="489" transform="rotate(120 680 525)"/>
+    <line x1="680" y1="455" x2="680" y2="489" transform="rotate(135 680 525)"/>
+    <line x1="680" y1="455" x2="680" y2="489" transform="rotate(-135 680 525)"/>
+  </g>
+  <path d="M630 605 L610 625 M730 605 L750 625" stroke="#b45309" stroke-width="3"/>
+  <text x="770" y="450" font-size="13">• one turn = one pass through the hole</text>
+  <text x="770" y="472" font-size="13">• 19 passes, spread over about 3/4</text>
+  <text x="782" y="490" font-size="13">of the core, leave a gap between</text>
+  <text x="782" y="508" font-size="13">the two ends</text>
+  <text x="770" y="532" font-size="13">• scrape the enamel off the ends</text>
+  <text x="782" y="550" font-size="13">(knife or flame + sandpaper), tin</text>
+  <text x="770" y="574" font-size="13">• fine tune: squeeze turns together</text>
+  <text x="782" y="592" font-size="13">= more uH, spread them = less</text>
+  <text x="770" y="616" font-size="13">• T37-2 is RED; not the black FT37-43</text>
+
+  <!-- ===== layout + response ===== -->
+  <rect x="20" y="660" width="520" height="220" rx="8" fill="none" stroke="#c9ced6"/>
+  <text x="36" y="684" font-weight="bold" font-size="16">4. Layout (top view of the box)</text>
+  <rect x="50" y="700" width="460" height="150" rx="6" fill="#eef1f4" stroke="#55606e" stroke-width="2"/>
+  <rect x="30" y="760" width="24" height="30" fill="#888"/><text x="42" y="812" text-anchor="middle" font-size="11">IN</text>
+  <rect x="506" y="760" width="24" height="30" fill="#888"/><text x="518" y="812" text-anchor="middle" font-size="11">OUT</text>
+  <path d="M54 775 H120 M200 775 H330 M410 775 H506" stroke="#0e7490" stroke-width="3"/>
+  <circle cx="160" cy="775" r="22" fill="#c0392b"/><circle cx="160" cy="775" r="10" fill="#eef1f4"/>
+  <circle cx="370" cy="775" r="22" fill="#c0392b"/><circle cx="370" cy="775" r="10" fill="#eef1f4"/>
+  <path d="M138 775 H120 M182 775 H200 M348 775 H330 M392 775 H410" stroke="#b45309" stroke-width="3"/>
+  <text x="160" y="820" text-anchor="middle" font-size="12">L1</text><text x="370" y="820" text-anchor="middle" font-size="12">L2</text>
+  <rect x="86" y="764" width="18" height="22" fill="#6d3fc0"/><text x="95" y="756" text-anchor="middle" font-size="11">C1</text>
+  <rect x="256" y="764" width="18" height="22" fill="#6d3fc0"/><text x="265" y="756" text-anchor="middle" font-size="11">C2</text>
+  <rect x="446" y="764" width="18" height="22" fill="#6d3fc0"/><text x="455" y="756" text-anchor="middle" font-size="11">C3</text>
+  <text x="280" y="842" text-anchor="middle" font-size="12" fill="#55606e">capacitors from the line straight to the box floor; toroids flat, 3 cm apart</text>
+
+  <rect x="560" y="660" width="520" height="220" rx="8" fill="none" stroke="#c9ced6"/>
+  <text x="576" y="684" font-weight="bold" font-size="16">5. Calculated response (these parts, Q 150)</text>
+  <text x="590" y="714" font-weight="bold" font-size="13">MHz</text><text x="700" y="714" font-weight="bold" font-size="13">loss</text><text x="800" y="714" font-weight="bold" font-size="13">SWR in</text><text x="900" y="714" font-weight="bold" font-size="13"></text>
+  <text x="590" y="738" font-size="13">7.040 (WSPR)</text><text x="700" y="738" font-size="13">0.2 dB</text><text x="800" y="738" font-size="13">1.1</text>
+  <text x="590" y="760" font-size="13">14.08 (2nd)</text><text x="700" y="760" font-size="13">-32 dB</text>
+  <text x="590" y="782" font-size="13">21.12 (3rd)</text><text x="700" y="782" font-size="13">-51 dB</text>
+  <text x="590" y="804" font-size="13">28.16 (4th)</text><text x="700" y="804" font-size="13">-64 dB</text>
+  <text x="576" y="834" font-size="12" fill="#55606e">Keep the square-wave duty cycle near 50 %: then the 2nd harmonic is already low</text>
+  <text x="576" y="852" font-size="12" fill="#55606e">before the filter. Check: SWR into the filter with a 50 ohm load on OUT (NanoVNA</text>
+  <text x="576" y="870" font-size="12" fill="#55606e">or 7.040 MHz), and the 14.08 / 21.12 MHz harmonics on a receiver.</text>
+</svg>
