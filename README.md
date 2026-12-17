@@ -75,6 +75,10 @@ Or on a terminal strip (ponte de terminais), 7 lugs:
 
 ![WTS amplifier on a terminal strip](docs/amplifier-strip.png)
 
+Amplifier and 40 m filter together, schematic and build on one copper-clad board with islands:
+
+![WTS amplifier with the 40 m filter](docs/amp-lpf-40m.png)
+
 It needs no enable pin: when the DDS idles at 0 Hz, C1 + R1 pull the gate to 0 V. After adding it, measure the
 output power and set `POWER_DBM` (20 = 100 mW, 23 = 200 mW).
 
