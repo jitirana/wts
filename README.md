@@ -35,9 +35,12 @@ AD9850 (Sine Out 2 or Sq Out 1) -> [amplifier] -> band LOW-PASS FILTER -> BNC/SO
 
 The low-pass filter is required before any real antenna: the DDS (and even more a square-wave amplifier) puts out
 harmonics outside the band. The 40/30/20 m kit with both switches on **40** does this. Home-made alternative for 40 m,
-5-pole Butterworth (50 ohm, corner about 8 MHz): C 220 pF + 22 pF – L 1.6 uH – C 820 pF – L 1.6 uH – C 220 pF + 22 pF
-(NP0/C0G capacitors; L = about 20 turns on a T37-2 toroid). Calculated values: check the harmonics (14.08 and
-21.12 MHz) with a receiver.
+5-pole Chebyshev (0.1 dB ripple, 50 ohm, edge 7.5 MHz): C 470 pF + 22 pF – L 1.45 uH – C 390 + 330 + 120 pF (or
+470 + 390 pF) – L 1.45 uH – C 470 pF + 22 pF (NP0/C0G capacitors; L = 19 turns of 0.5 mm wire on a T37-2 toroid).
+Calculated: 0.2 dB loss and SWR 1.1 at 7.040 MHz, 2nd harmonic -32 dB, 3rd -51 dB; check the harmonics (14.08 and
+21.12 MHz) with a receiver. (The earlier Butterworth version with an 8 MHz corner had an input SWR near 3 at 7.04 MHz.)
+
+![WTS 40 m low-pass filter](docs/lpf-40m.png)
 
 Keep the transmit antenna away from the receive antennas of the station (the RSP2 longwire); never share one antenna.
 
