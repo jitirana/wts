@@ -25,7 +25,7 @@ AD9850 (HC-SR08 module) outputs:
 |---|---|---|
 | **Sine Wave Out 2** | sine after the module's 70 MHz filter | antenna (no amplifier), through a 100 nF series capacitor and the band low-pass filter |
 | Sine Wave Out 1 | sine before that filter | not used |
-| **Sq Wave Out 1** | square wave (comparator; blue trimmer sets the duty cycle) | drives a BS170 amplifier |
+| **Sq Wave Out 1** | square wave (comparator; blue trimmer sets the duty cycle) | drives a 2N7000 (or BS170) amplifier |
 
 Signal chain:
 
@@ -61,9 +61,13 @@ Complete station: Nano, GPS, AD9850, 100 nF capacitor, short coax, low-pass filt
 4. BNC male on the other end of the short coax, into the filter **IN** (kit: both switches on **40**).
 5. Filter **OUT** → 50 ohm coax → choke at the feed point → dipole (2 × 10.1 m, trimmed for the lowest SWR at 7.040 MHz).
 
-Optional amplifier (BS170, about 50–200 mW), fed from **Sq Wave Out 1** instead of Sine Wave Out 2:
+Optional amplifier (2N7000 or BS170, about 50–200 mW), fed from **Sq Wave Out 1** instead of Sine Wave Out 2:
 
 ![WTS amplifier](docs/amplifier.png)
+
+Q1 is a 2N7000 or a BS170 (both N-channel, 60 V, TO-92; the 2N7000 is rated 200 mA, enough for this
+stage). The pinout is reversed: seen from the flat face the 2N7000 reads S-G-D and the BS170 D-G-S, so the
+layouts below show the 2N7000 and the BS170 goes in the same holes turned 180 degrees.
 
 PNG copies for viewing; the SVG files (`docs/*.svg`) are the sources.
 

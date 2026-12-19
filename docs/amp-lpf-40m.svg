@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1290" width="1300" height="1290" font-family="Arial, Helvetica, sans-serif" font-size="14">
-<title>WTS BS170 amplifier with the 40 m low-pass filter: schematic and build on copper-clad board</title>
+<title>WTS 2N7000 / BS170 amplifier with the 40 m low-pass filter: schematic and build on copper-clad board</title>
 <rect width="1300" height="1290" fill="#ffffff"/>
-<text x="650" y="40" font-size="20" text-anchor="middle" fill="#222" font-weight="bold">BS170 amplifier + 40 m low-pass filter (about 50-200 mW on 7.040 MHz)</text>
+<text x="650" y="40" font-size="20" text-anchor="middle" fill="#222" font-weight="bold">2N7000 / BS170 amplifier + 40 m low-pass filter (about 50-200 mW on 7.040 MHz)</text>
 <text x="650" y="64" font-size="13" text-anchor="middle" fill="#55606e">AD9850 square wave in, clean sine out to the dipole. Never connect the amplifier to an antenna without the filter.</text>
 <rect x="20" y="80" width="1260" height="440" rx="8" fill="none" stroke="#c9ced6"/>
 <text x="36" y="106" font-size="17" text-anchor="start" fill="#222" font-weight="bold">1. Schematic</text>
@@ -27,7 +27,7 @@
 <path d="M432 310 V330 M432 340 V360 M432 370 V390" stroke="#222" stroke-width="4" fill="none"/>
 <path d="M432 320 H470 V240 M432 380 H470 V450 M432 350 H470 V380" stroke="#222" stroke-width="3" fill="none"/>
 <path d="M440 350 L452 343 L452 357 Z" fill="#222"/>
-<text x="395" y="300" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Q1 BS170</text>
+<text x="395" y="300" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Q1 2N7000</text>
 <text x="478" y="314" font-size="12" text-anchor="start" fill="#222" font-weight="bold">D</text>
 <text x="400" y="342" font-size="12" text-anchor="start" fill="#222" font-weight="bold">G</text>
 <text x="478" y="396" font-size="12" text-anchor="start" fill="#222" font-weight="bold">S</text>
@@ -129,8 +129,8 @@
 <path d="M330 956 L330 975" stroke="#9aa0a6" stroke-width="3" fill="none"/>
 <circle cx="330" cy="975" r="5" fill="#c0c0c0" stroke="#666"/>
 <text x="306" y="935" font-size="13" text-anchor="end" fill="#222" font-weight="bold">R1 10 k</text>
-<path d="M446 926 H494 V944 A24 24 0 0 1 446 944 Z" fill="#2b2b2b"/>
-<text x="470" y="950" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">BS170</text>
+<path d="M446 950 H494 V932 A24 24 0 0 0 446 932 Z" fill="#2b2b2b"/>
+<text x="470" y="950" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">2N7000</text>
 <path d="M458 926 L410 956" stroke="#9aa0a6" stroke-width="3" fill="none"/>
 <circle cx="410" cy="956" r="5" fill="#c0c0c0" stroke="#666"/>
 <path d="M470 926 L392 882" stroke="#9aa0a6" stroke-width="3" fill="none"/>
@@ -138,7 +138,7 @@
 <text x="404" y="960" font-size="12" text-anchor="end" fill="#222" font-weight="bold">S</text>
 <text x="412" y="904" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">G</text>
 <text x="528" y="904" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">D</text>
-<text x="470" y="984" font-size="11" text-anchor="middle" fill="#333">flat face up: S G D</text>
+<text x="470" y="984" font-size="11" text-anchor="middle" fill="#333">flat face down: S G D</text>
 <path d="M560 722 L560 756" stroke="#9aa0a6" stroke-width="3" fill="none"/>
 <path d="M560 804 L560 838" stroke="#9aa0a6" stroke-width="3" fill="none"/>
 <rect x="532" y="756" width="56" height="48" rx="6" fill="#2f7fd1" stroke="#1d4f86" stroke-width="2"/>
@@ -215,12 +215,12 @@
 <path d="M1205 856 V810 H1160" stroke="#b8b8b8" stroke-width="5" fill="none"/>
 <circle cx="1160" cy="810" r="5" fill="#c0c0c0" stroke="#666"/>
 <text x="1270" y="840" font-size="13" text-anchor="end" fill="#222" font-weight="bold">OUT: RG-58</text>
-<text x="40" y="1040" font-size="13" text-anchor="start" fill="#222">• BS170 (TO-92): looking at the flat face the legs are D-G-S; on the board the flat face points up, so S-G-D from left. Check your datasheet. It runs warm; hot = check the duty-cycle trimmer and R1.</text>
+<text x="40" y="1040" font-size="13" text-anchor="start" fill="#222">• 2N7000 (TO-92): looking at the flat face the legs are S-G-D; flat face down, S on the left. A BS170 (D-G-S) goes in turned round, flat face up. Check your datasheet. It runs warm; hot = check the duty-cycle trimmer and R1.</text>
 <text x="40" y="1060" font-size="13" text-anchor="start" fill="#222">• Islands: cut with a hacksaw or utility knife, or glue PCB squares with super glue. Check with the multimeter: no island beeps to GND.</text>
 <text x="40" y="1080" font-size="13" text-anchor="start" fill="#222">• After building: measure the output power on a 50 ohm load and set POWER_DBM (20 = 100 mW, 23 = 200 mW).</text>
 <rect x="20" y="1110" width="1260" height="165" rx="8" fill="none" stroke="#c9ced6"/>
 <text x="36" y="1136" font-size="17" text-anchor="start" fill="#222" font-weight="bold">3. Parts</text>
-<text x="40" y="1162" font-size="13" text-anchor="start" fill="#222">Amplifier: Q1 BS170 · C1, C3, C4 100 nF (104) · C5 10 uF 50 V electrolytic · R1 10 k · L1 10 uH shielded, same blue type as the filter (or 10 turns on an FT37-43)</text>
+<text x="40" y="1162" font-size="13" text-anchor="start" fill="#222">Amplifier: Q1 2N7000 (or BS170) · C1, C3, C4 100 nF (104) · C5 10 uF 50 V electrolytic · R1 10 k · L1 10 uH shielded, same blue type as the filter (or 10 turns on an FT37-43)</text>
 <text x="40" y="1184" font-size="13" text-anchor="start" fill="#222">Filter: C1f, C3f 470 pF + 22 pF · C2f 390 + 330 + 120 pF (or 470 + 390) · L1f, L2f 1.5 uH shielded (or 19 turns on a T37-2). Filter capacitors NP0/C0G.</text>
 <text x="40" y="1206" font-size="13" text-anchor="start" fill="#222">Board: single-sided copper-clad, about 12 x 5 cm · short RG-58 out (+ BNC or SO-239) · wires from the AD9850 and the 5 V supply as short as possible.</text>
 <text x="40" y="1228" font-size="13" text-anchor="start" fill="#55606e">Calculated filter at 7.040 MHz: 0.5-0.8 dB loss, SWR 1.1; 2nd harmonic -33 dB, 3rd -52 dB (see docs/lpf-40m).</text>
