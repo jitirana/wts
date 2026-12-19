@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" width="1100" height="760" font-family="Arial, Helvetica, sans-serif" font-size="14">
-  <title>WTS optional amplifier: one BS170 MOSFET driven by the AD9850 square-wave output</title>
+  <title>WTS optional amplifier: one 2N7000 (or BS170) MOSFET driven by the AD9850 square-wave output</title>
   <rect x="0" y="0" width="1100" height="760" fill="#ffffff"/>
-  <text x="550" y="40" text-anchor="middle" font-size="20" font-weight="bold">Optional amplifier: one BS170 (about 50-200 mW)</text>
+  <text x="550" y="40" text-anchor="middle" font-size="20" font-weight="bold">Optional amplifier: one 2N7000 or BS170 (about 50-200 mW)</text>
   <text x="550" y="62" text-anchor="middle" font-size="13" fill="#55606e">Square wave in, low-pass filter out. The filter turns the square wave back into a clean sine.</text>
 
   <!-- ===== AD9850 source ===== -->
@@ -29,7 +29,7 @@
   <text x="442" y="448" font-size="12" fill="#55606e">gate to GND</text>
   <text x="442" y="464" font-size="12" fill="#55606e">(essential, see note 2)</text>
 
-  <!-- ===== BS170 ===== -->
+  <!-- ===== 2N7000 / BS170 ===== -->
   <path d="M420 310 H530" stroke="#222" stroke-width="3" fill="none"/>
   <!-- gate plate -->
   <path d="M530 270 V350" stroke="#222" stroke-width="3"/>
@@ -39,7 +39,7 @@
   <path d="M545 310 H600 V345" stroke="#222" stroke-width="3" fill="none"/>
   <path d="M553 310 L566 302 L566 318 Z" fill="#222"/>
   <circle cx="572" cy="310" r="62" fill="none" stroke="#222" stroke-width="1.5"/>
-  <text x="650" y="300" font-weight="bold">Q1 BS170</text>
+  <text x="650" y="300" font-weight="bold">Q1 2N7000 (or BS170)</text>
   <text x="650" y="318" font-size="12" fill="#55606e">N-channel MOSFET, TO-92</text>
   <text x="608" y="222" font-size="12">D</text>
   <text x="508" y="300" font-size="12">G</text>
@@ -91,7 +91,7 @@
     <text x="46" y="654">2. R1 10 k: when the DDS idles at 0 Hz the square output can stay HIGH. C1 + R1 let the gate fall to 0 V within ms, so Q1 does not stay on and heat up.</text>
     <text x="46" y="674">3. Build: perfboard, short leads, a wide GND area. Q1 runs warm; if it gets hot, check the duty cycle trimmer and R1.</text>
     <text x="46" y="694">4. Measure the output power (50 ohm load + RF probe or a wattmeter) and set POWER_DBM: 20 = 100 mW, 23 = 200 mW. Expect roughly 50-200 mW at 5 V.</text>
-    <text x="46" y="714">5. Parts: Q1 BS170, C1/C3/C4 100 nF ceramic, C5 10 uF electrolytic, R1 10 k 1/4 W, L1 = 10 turns of enamelled wire on an FT37-43 toroid.</text>
+    <text x="46" y="714">5. Parts: Q1 2N7000 (or BS170), C1/C3/C4 100 nF ceramic, C5 10 uF electrolytic, R1 10 k 1/4 W, L1 = 10 turns of enamelled wire on an FT37-43 toroid.</text>
     <text x="46" y="734">6. Without the amplifier, take Sine Wave Out 2 through 100 nF straight to the filter (docs/wiring.svg) and keep POWER_DBM 0 (about 1 mW).</text>
   </g>
 </svg>
